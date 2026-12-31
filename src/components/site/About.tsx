@@ -47,9 +47,9 @@ export function MarqueeBands() {
 
 const stats = [
   { value: 3, suffix: "+", label: "Years of experience", note: "Research, strategy & analytics" },
-  { value: 10, suffix: "", label: "Systems shipped", note: "AI, BI, SQL & live products" },
+  { value: 10, suffix: "+", label: "Systems shipped", note: "AI, BI, SQL & live products" },
   { value: 12, suffix: "+", label: "Certifications", note: "Microsoft, Google, AWS & more" },
-  { value: 5, suffix: "", label: "Awards & honours", note: "Innovator of the Quarter, 2026" },
+  { value: 5, suffix: "+", label: "Awards & honours", note: "Innovator of the Quarter, 2026" },
 ];
 
 export function About() {
@@ -80,8 +80,8 @@ export function About() {
               </LineReveal>
               <LineReveal delay={0.1}>
                 <p className="max-w-[46ch] text-pretty leading-relaxed text-ink/70">
-                  BSc Computer Science, Bowen University (2020–2024), First Class Honours, 4.8/5.0.
-                  Lagos-based, working with teams worldwide.
+                  BSc Computer Science, Bowen University, First Class Honours, 4.8/5.0. Lagos-based,
+                  working with teams worldwide.
                 </p>
               </LineReveal>
             </div>

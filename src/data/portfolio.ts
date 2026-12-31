@@ -284,7 +284,7 @@ export const projects: ProjectItem[] = [
     category: "product",
     badge: "AI Language Learning App",
     sector: "EdTech · African Languages",
-    title: "HeritageVoice: Speak Nigerian Languages with Confidence",
+    title: "HeritageVoice.ai: Speak Nigerian Languages with Confidence",
     org: "HeritageVoice.ai",
     intro:
       "Learn to speak Yorùbá, Igbo, and Hausa from your first minute. Hear a native speaker, say the phrase, and see exactly what the AI speech model understood.",

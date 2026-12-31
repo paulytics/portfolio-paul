@@ -21,7 +21,15 @@ const caps = [
     title: "Product & delivery",
     short: "Product",
     desc: "Connecting business objectives with user needs and technical execution.",
-    tools: ["Product Development", "Requirements", "PRDs", "User Research", "Roadmapping", "Agile"],
+    tools: [
+      "AI-native Software Engineer",
+      "Product Development",
+      "Requirements",
+      "PRDs",
+      "User Research",
+      "Roadmapping",
+      "Agile",
+    ],
     Icon: Layers,
   },
   {
