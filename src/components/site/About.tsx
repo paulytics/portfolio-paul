@@ -49,7 +49,7 @@ const stats = [
   { value: 3, suffix: "+", label: "Years of experience", note: "Research, strategy & analytics" },
   { value: 10, suffix: "+", label: "Systems shipped", note: "AI, BI, SQL & live products" },
   { value: 12, suffix: "+", label: "Certifications", note: "Microsoft, Google, AWS & more" },
-  { value: 5, suffix: "+", label: "Awards & honours", note: "Innovator of the Quarter, 2026" },
+  { value: 5, suffix: "+", label: "Awards & honours", note: "Award of Innovation, 2026" },
 ];
 
 export function About() {
