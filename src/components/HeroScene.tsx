@@ -5,7 +5,7 @@ import * as THREE from "three";
 const SIGNAL = new THREE.Color("#e2622f");
 const PAPER = new THREE.Color("#f6f2ea");
 
-/** A rolling field of points — a "data terrain" that ripples under the pointer. */
+/** A rolling field of points: a "data terrain" that ripples under the pointer. */
 function Terrain({ cols, rows }: { cols: number; rows: number }) {
   const ref = useRef<THREE.Points>(null!);
   const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });

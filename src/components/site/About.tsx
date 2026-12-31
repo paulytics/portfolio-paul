@@ -60,7 +60,7 @@ export function About() {
           <div className="col-span-12 lg:col-span-3">
             <LineReveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-ink/50">
-                (01) — About
+                (01) About
               </p>
             </LineReveal>
           </div>
@@ -68,19 +68,19 @@ export function About() {
             <ScrollWords
               className="font-display text-[clamp(1.9rem,4.4vw,4.4rem)] font-medium leading-[1.05] tracking-[-0.04em]"
               accent={["data", "ai", "decisions"]}
-              text="I work at the intersection of data, technology, strategy and AI — helping organizations turn complex information into clearer insights, better products and smarter decisions."
+              text="I work at the intersection of data, technology, strategy and AI, helping organizations turn complex information into clearer insights, better products and smarter decisions."
             />
             <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2">
               <LineReveal>
                 <p className="max-w-[46ch] text-pretty leading-relaxed text-ink/70">
-                  Currently a Research, Strategy &amp; Intelligence Analyst at Dataleum — leading
+                  Currently a Research, Strategy &amp; Intelligence Analyst at Dataleum, leading
                   analytics projects, building new products, and delivering consulting and
                   capacity-building for organizations including Access Bank, FMN and One Acre Fund.
                 </p>
               </LineReveal>
               <LineReveal delay={0.1}>
                 <p className="max-w-[46ch] text-pretty leading-relaxed text-ink/70">
-                  BSc Computer Science, Bowen University (2020–2024) — First Class Honours, 4.8/5.0.
+                  BSc Computer Science, Bowen University (2020–2024), First Class Honours, 4.8/5.0.
                   Lagos-based, working with teams worldwide.
                 </p>
               </LineReveal>

@@ -436,7 +436,7 @@ export function Work() {
           <div>
             <LineReveal>
               <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-paper/50">
-                (02) — Featured systems &amp; analytics
+                (02) Featured systems &amp; analytics
               </p>
             </LineReveal>
             <h2 className="font-display text-[clamp(3.5rem,12vw,12rem)] font-semibold leading-[0.82] tracking-[-0.065em]">
@@ -454,7 +454,7 @@ export function Work() {
             <LineReveal>
               <p className="text-pretty leading-relaxed text-paper/60">
                 Production-grade AI workflows, executive BI economics, and user-journey telemetry
-                engines — built for measurable business impact.
+                engines, built for measurable business impact.
               </p>
             </LineReveal>
             <LayoutGroup id="filters">

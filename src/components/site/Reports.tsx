@@ -284,7 +284,7 @@ export function Reports() {
           <div className="col-span-12 lg:col-span-8">
             <LineReveal>
               <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.3em] text-paper/50">
-                (03) — Reports &amp; publications
+                (03) Reports &amp; publications
               </p>
             </LineReveal>
             <h2 className="font-display text-[clamp(2.6rem,6.5vw,6.5rem)] font-semibold leading-[0.88] tracking-[-0.055em]">

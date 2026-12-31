@@ -109,7 +109,7 @@ export function Capabilities() {
         >
           <div className="flex w-[min(88vw,620px)] shrink-0 flex-col justify-center pr-6 lg:pr-16">
             <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/50">
-              (04) — Capabilities
+              (04) Capabilities
             </p>
             <h2 className="font-display text-[clamp(3rem,8vw,8rem)] font-semibold leading-[0.85] tracking-[-0.065em]">
               How I<br />

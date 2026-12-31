@@ -97,7 +97,7 @@ export const projects: ProjectItem[] = [
     title: "Global Development at a Glance",
     org: "Tableau Public",
     intro:
-      "Interactive Tableau dashboard visualizing global development indicators — GDP, education, health, and social progress — across countries and time periods.",
+      "Interactive Tableau dashboard visualizing global development indicators (GDP, education, health, and social progress) across countries and time periods.",
     metrics: [
       { label: "Tool", value: "Tableau" },
       { label: "Scope", value: "Global Dataset" },
@@ -184,7 +184,7 @@ export const projects: ProjectItem[] = [
     category: "bi",
     badge: "Biometrics & Wearables",
     sector: "Health & Fitness Telemetry",
-    title: "Fitness Workout Analytics — Optimizing Exercise Performance",
+    title: "Fitness Workout Analytics: Optimizing Exercise Performance",
     org: "30-Day Cohort Study",
     intro:
       "Comprehensive analysis of 150 workout sessions, biometric telemetry, and facility utilization across 5 demographic cohorts, translating raw sensor streams into 6 actionable operational decisions.",
@@ -258,10 +258,10 @@ export const projects: ProjectItem[] = [
     category: "product",
     badge: "AI Exam Simulation Engine",
     sector: "EdTech · AI Products",
-    title: "CertliAI — AI-Powered Certification Exam Platform",
+    title: "CertliAI: AI-Powered Certification Exam Platform",
     org: "Dataleum",
     intro:
-      "Full-length, timed mock exams that mirror real certification testing. Built with auto-save, proctoring, and instant diagnostics — all in one platform.",
+      "Full-length, timed mock exams that mirror real certification testing. Built with auto-save, proctoring, and instant diagnostics, all in one platform.",
     metrics: [
       { label: "Type", value: "Live Product" },
       { label: "Domain", value: "EdTech / AI" },
@@ -284,7 +284,7 @@ export const projects: ProjectItem[] = [
     category: "product",
     badge: "AI Language Learning App",
     sector: "EdTech · African Languages",
-    title: "HeritageVoice — Speak Nigerian Languages with Confidence",
+    title: "HeritageVoice: Speak Nigerian Languages with Confidence",
     org: "HeritageVoice.ai",
     intro:
       "Learn to speak Yorùbá, Igbo, and Hausa from your first minute. Hear a native speaker, say the phrase, and see exactly what the AI speech model understood.",
@@ -297,7 +297,7 @@ export const projects: ProjectItem[] = [
     bullets: [
       "AI speech recognition engine that processes Nigerian language pronunciation in real time",
       "Native speaker audio + instant model feedback loop for confident speaking practice",
-      "Built and shipped end-to-end — from concept to live product",
+      "Built and shipped end-to-end, from concept to live product",
     ],
     tags: ["Product Development", "AI", "Speech Recognition", "African Languages", "EdTech"],
     lead: "Product Development",
@@ -392,37 +392,37 @@ export const reports = [
 
 export const roles = [
   {
-    period: "Feb 2026 — Present",
+    period: "Feb 2026 – Present",
     title: "Research, Strategy & Intelligence Analyst",
     org: "Dataleum · Lagos",
     note: "Driving solutions across research, data, AI and technology, while leading analytics projects, developing new products and services, and providing consulting and capacity-building solutions for organizations including Access Bank, FMN and One Acre Fund.",
   },
   {
-    period: "Mar 2025 — Feb 2026",
+    period: "Mar 2025 – Feb 2026",
     title: "Business Strategy Analyst",
     org: "NoemDek · Lagos",
-    note: "Energy, healthcare and consumer-facing initiatives — financial modelling, market research, due diligence, product requirements and grant proposals.",
+    note: "Energy, healthcare and consumer-facing initiatives: financial modelling, market research, due diligence, product requirements and grant proposals.",
   },
   {
-    period: "Sep 2025 — Dec 2025",
+    period: "Sep 2025 – Dec 2025",
     title: "Business Analyst",
     org: "YouBloom · Remote",
-    note: "Connected product, design and engineering — turning user feedback and business requirements into prioritized product decisions and roadmap support.",
+    note: "Connected product, design and engineering, turning user feedback and business requirements into prioritized product decisions and roadmap support.",
   },
   {
     period: "Dec 2024",
-    title: "BI Analyst — Simulation",
+    title: "BI Analyst (Simulation)",
     org: "PwC · Forage",
     note: "Built executive Power BI dashboards to investigate workforce and leadership trends, identify key drivers and develop recommendations.",
   },
   {
-    period: "Jul 2024 — Oct 2024",
-    title: "Data Analytics & Visualization Intern — Simulation",
+    period: "Jul 2024 – Oct 2024",
+    title: "Data Analytics & Visualization Intern (Simulation)",
     org: "Accenture · Forage",
     note: "Cleaned and joined seven datasets to identify the content categories driving engagement, and translated findings into recommendations.",
   },
   {
-    period: "Aug 2022 — Oct 2022",
+    period: "Aug 2022 – Oct 2022",
     title: "Data & IT Intern",
     org: "Fibernet · Ogun",
     note: "Supported database operations and documentation for a live student-management system, making processes usable for non-technical staff.",
@@ -443,15 +443,15 @@ export const certs = [
   "HackerRank Software Engineering",
   "Dataleum Project Management",
   "Treford Technical Project Manager",
-  "Ethical Researcher — University of the People",
+  "Ethical Researcher, University of the People",
 ];
 
 export const awards = [
-  { name: "Innovator of the Quarter — Dataleum", year: "2026" },
-  { name: "3x Best Graduating Student — Dataleum Academy", year: "2026" },
-  { name: "Tech Savvy of the Year, Nominee — Bowen Awards", year: "2024" },
-  { name: "Winner — National IT Competition", year: "2023" },
-  { name: "First Runner-Up — BCMQ Competition", year: "2022" },
+  { name: "Innovator of the Quarter, Dataleum", year: "2026" },
+  { name: "3x Best Graduating Student, Dataleum Academy", year: "2026" },
+  { name: "Tech Savvy of the Year Nominee, Bowen Awards", year: "2024" },
+  { name: "Winner, National IT Competition", year: "2023" },
+  { name: "First Runner-Up, BCMQ Competition", year: "2022" },
 ];
 
 export const affiliations = [

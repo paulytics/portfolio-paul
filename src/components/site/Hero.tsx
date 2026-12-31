@@ -46,7 +46,7 @@ export function Hero() {
           <LineReveal play={intro} delay={0.05}>
             <p className="mb-8 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-paper/60">
               <span className="size-2 rounded-full bg-signal pulse-dot" />
-              Open to opportunities — Lagos / Remote
+              Open to opportunities · Lagos / Remote
             </p>
           </LineReveal>
 
@@ -68,7 +68,7 @@ export function Hero() {
             className="mt-8 max-w-[48ch] text-pretty text-[clamp(1rem,1.3vw,1.2rem)] leading-relaxed text-paper/65"
           >
             Tech Consultant (Data &amp; AI). I help businesses drive growth through data-driven
-            insights &amp; AI — at the intersection of data, technology, strategy and AI.
+            insights &amp; AI, working at the intersection of data, technology, strategy and AI.
           </motion.p>
 
           <motion.div

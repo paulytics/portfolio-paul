@@ -37,7 +37,7 @@ export function Contact() {
         className="mx-auto flex min-h-[100svh] max-w-[1600px] flex-col px-5 pt-28 sm:px-8"
       >
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-paper/50">
-          (08) — Contact
+          (08) Contact
         </p>
 
         <div className="relative mt-10 flex-1">

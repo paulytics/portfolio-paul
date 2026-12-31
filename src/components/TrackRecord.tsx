@@ -22,7 +22,7 @@ export function TrackRecord({ roles }: { roles: Role[] }) {
           <div className="col-span-12 lg:col-span-9">
             <LineReveal>
               <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-paper/50">
-                (05) — Track record
+                (05) Track record
               </p>
             </LineReveal>
             <h2 className="font-display text-[clamp(2.8rem,7.5vw,7.5rem)] font-semibold leading-[0.86] tracking-[-0.06em]">

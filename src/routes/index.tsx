@@ -13,13 +13,13 @@ import { Contact } from "../components/site/Contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Paul Femi-Adejobi — Tech Consultant (Data & AI), Lagos" },
+      { title: "Paul Femi-Adejobi | Tech Consultant (Data & AI), Lagos" },
       {
         name: "description",
         content:
           "Data, AI and technology consulting portfolio: Power BI, SQL, Python, and AI automation projects by Paul Femi-Adejobi, Lagos, Nigeria.",
       },
-      { property: "og:title", content: "Paul Femi-Adejobi — Tech Consultant (Data & AI)" },
+      { property: "og:title", content: "Paul Femi-Adejobi | Tech Consultant (Data & AI)" },
       {
         property: "og:description",
         content:

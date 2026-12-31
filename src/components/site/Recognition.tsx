@@ -12,7 +12,7 @@ export function Recognition() {
           <div className="col-span-12 lg:col-span-7">
             <LineReveal>
               <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/50">
-                (06) — Certification wall
+                (06) Certification wall
               </p>
             </LineReveal>
             <div className="flex items-end gap-6">
@@ -101,7 +101,7 @@ export function Affiliations() {
           <div className="col-span-12 lg:col-span-8">
             <LineReveal>
               <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/50">
-                (07) — Beyond the job title
+                (07) Beyond the job title
               </p>
             </LineReveal>
             <h2 className="font-display text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.88] tracking-[-0.055em]">
