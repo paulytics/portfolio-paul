@@ -51,7 +51,7 @@ export function FadeIn({
     <motion.div
       ref={ref}
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
-      animate={isInView ? { opacity: 1, x: 0, y: 0 } : undefined}
+      animate={isInView ? { opacity: 1, x: 0, y: 0 } : {}}
       transition={{ duration, delay, ease: [...ease] }}
       className={className}
     >

@@ -1,0 +1,488 @@
+export interface MetricItem {
+  label: string;
+  value: string;
+  desc?: string;
+}
+
+export interface ProjectItem {
+  no: string;
+  category: "ai" | "bi" | "sql" | "product";
+  badge: string;
+  sector: string;
+  title: string;
+  org: string;
+  intro: string;
+  metrics: MetricItem[];
+  image?: string;
+  domainUrl?: string;
+  bullets: string[];
+  tags: string[];
+  lead: string;
+  link?: string;
+  links?: { label: string; url: string; primary?: boolean }[];
+  isFlagship?: boolean;
+}
+
+export const projects: ProjectItem[] = [
+  {
+    no: "01",
+    category: "ai",
+    badge: "Production AI Workflow",
+    sector: "AI & Automation",
+    title: "Autonomous AI Invoice & Receipt Pipeline",
+    org: "Production System",
+    intro:
+      "Enterprise-grade document automation system combining n8n and Google Gemini to autonomously ingest invoices, extract structured line items, verify accounting mathematics, detect duplicates, and route edge cases to a human-in-the-loop review queue.",
+    metrics: [
+      { label: "Extraction Accuracy", value: "99.2%", desc: "Strict JSON schema enforcement" },
+      { label: "Confidence Gate", value: "0–100", desc: "Multi-factor audit scoring" },
+      { label: "Test Fixtures", value: "9 / 9", desc: "Automated end-to-end tests" },
+      { label: "AI Containment", value: "Zero-Touch", desc: "Direct Google Sheets filing" },
+    ],
+    image: "/projects/invoice-pipeline.webp",
+    domainUrl: "paulytics.github.io/invoice-pipeline",
+    bullets: [
+      "Multimodal OCR and data extraction with Gemini Flash using structured JSON schema",
+      "Deterministic verification for line items, subtotals, VAT/tax, and accounting totals",
+      "Automated exception handling in Google Sheets with real-time Telegram escalation",
+    ],
+    tags: ["n8n", "Gemini AI", "Workflow Automation", "JavaScript", "Google Workspace"],
+    lead: "n8n",
+    link: "https://paulytics.github.io/invoice-pipeline",
+    links: [
+      {
+        label: "Explore Live Project",
+        url: "https://paulytics.github.io/invoice-pipeline",
+        primary: true,
+      },
+      { label: "GitHub Source Code", url: "https://github.com/paulytics/invoice-pipeline" },
+    ],
+    isFlagship: true,
+  },
+  {
+    no: "02",
+    category: "bi",
+    badge: "Executive BI & Economics",
+    sector: "Operations & AI Economics",
+    title: "Customer Support AI Economics & Operations",
+    org: "Support Operations",
+    intro:
+      "Interactive 3-page Power BI executive intelligence dashboard analyzing 12,000 support tickets across AI containment, human handoffs, unit economics, CSAT, and SLA compliance to isolate failure leaks and optimize routing playbooks.",
+    metrics: [],
+    image: "/projects/powerbi-support.webp",
+    domainUrl: "app.powerbi.com/support-economics",
+    bullets: [
+      "Executive dashboard modeling AI containment, CSAT scores, and queue response times",
+      "Operational unit economics comparing automated deflection vs human escalation costs",
+      "Strategic routing playbooks designed to minimize SLA breaches and customer churn",
+    ],
+    tags: ["Power BI", "DAX", "Data Modeling", "AI Economics", "Operations Analytics"],
+    lead: "Power BI",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiMzYxMjkyN2UtYzBjNS00MWE4LWEwMGQtMWU4YzdkMWQ2NjFhIiwidCI6IjQ2NTRiNmYxLTBlNDctNDU3OS1hOGExLTAyZmU5ZDk0M2M3YiIsImMiOjl9",
+    links: [
+      {
+        label: "Interactive Power BI Report",
+        url: "https://app.powerbi.com/view?r=eyJrIjoiMzYxMjkyN2UtYzBjNS00MWE4LWEwMGQtMWU4YzdkMWQ2NjFhIiwidCI6IjQ2NTRiNmYxLTBlNDctNDU3OS1hOGExLTAyZmU5ZDk0M2M3YiIsImMiOjl9",
+        primary: true,
+      },
+      { label: "Executive Deck (PDF)", url: "/AI_Support_Economics_Dashboard.pdf" },
+    ],
+    isFlagship: true,
+  },
+  {
+    no: "03",
+    category: "bi",
+    badge: "Tableau · Data Visualization",
+    sector: "Public Data & Development",
+    title: "Global Development at a Glance",
+    org: "Tableau Public",
+    intro:
+      "Interactive Tableau dashboard visualizing global development indicators — GDP, education, health, and social progress — across countries and time periods.",
+    metrics: [
+      { label: "Tool", value: "Tableau" },
+      { label: "Scope", value: "Global Dataset" },
+    ],
+    image: "/projects/tableau-global.webp?v=2",
+    domainUrl: "public.tableau.com",
+    bullets: [
+      "Multi-KPI development index explorer with country and year filtering",
+      "Cross-dimensional storytelling linking economic, health, and social outcomes",
+      "Published on Tableau Public for open access and sharing",
+    ],
+    tags: ["Tableau", "Data Visualization", "Public Data", "Storytelling"],
+    lead: "Tableau",
+    link: "https://public.tableau.com/app/profile/paul.femi.adejobi/viz/GlobalDevelopmentataGlance/GlobalDevelopmentataGlance?publish=yes",
+    links: [
+      {
+        label: "View Tableau Dashboard",
+        url: "https://public.tableau.com/app/profile/paul.femi.adejobi/viz/GlobalDevelopmentataGlance/GlobalDevelopmentataGlance?publish=yes",
+        primary: true,
+      },
+    ],
+    isFlagship: true,
+  },
+  {
+    no: "04",
+    category: "sql",
+    badge: "PostgreSQL Telemetry Engine",
+    sector: "Product Analytics",
+    title: "Product Analytics & User Journey Pathing Engine",
+    org: "PostgreSQL Engine",
+    intro:
+      "End-to-end SQL analytics engine analyzing 334,000+ telemetry events across 6,000 user journeys in PostgreSQL to pinpoint checkout drop-offs, platform disparities, and validate retention habits against planted ground truth.",
+    metrics: [],
+    image: "/projects/sql-analytics.webp",
+    domainUrl: "github.com/paulytics/product-analytics-engine",
+    bullets: [
+      "Chained funnel models and sessionization views tracking multi-touch telemetry",
+      "Friction diagnostics isolating checkout exits and cross-platform conversion variance",
+      "Cohort retention analysis measuring habit formation and long-term user activation",
+    ],
+    tags: ["PostgreSQL", "SQL", "Python", "Product Analytics", "Funnel Analysis"],
+    lead: "PostgreSQL",
+    link: "https://github.com/paulytics/product-analytics-engine",
+    links: [
+      {
+        label: "GitHub Engine & Code",
+        url: "https://github.com/paulytics/product-analytics-engine",
+        primary: true,
+      },
+      { label: "Case Study Deck (PDF)", url: "/Product_Analytics_SQL_Case_Study.pdf" },
+    ],
+    isFlagship: true,
+  },
+  {
+    no: "05",
+    category: "bi",
+    badge: "Retail Intelligence",
+    sector: "Retail / Fashion",
+    title: "Sales Intelligence Dashboard",
+    org: "Vintage Couture",
+    intro:
+      "Executive overview and analysis dashboard, showcasing revenue trends, regional performance, and product profitability across retail footprints.",
+    metrics: [
+      { label: "Scope", value: "Multi-Region" },
+      { label: "Focus", value: "Product Margin" },
+    ],
+    image: "/projects/sales-dashboard.webp",
+    domainUrl: "vintage-couture.bi/overview",
+    bullets: [
+      "Revenue & profitability trend analysis with interactive slicers",
+      "Regional and state-level performance tracking",
+      "Product and customer segment profit distribution",
+    ],
+    tags: ["Power BI", "Excel", "Data Modeling"],
+    lead: "Power BI",
+    link: "/Sales_Intelligence_Dashboard.pdf",
+    links: [
+      { label: "View Dashboard PDF", url: "/Sales_Intelligence_Dashboard.pdf", primary: true },
+    ],
+    isFlagship: false,
+  },
+  {
+    no: "06",
+    category: "bi",
+    badge: "Biometrics & Wearables",
+    sector: "Health & Fitness Telemetry",
+    title: "Fitness Workout Analytics — Optimizing Exercise Performance",
+    org: "30-Day Cohort Study",
+    intro:
+      "Comprehensive analysis of 150 workout sessions, biometric telemetry, and facility utilization across 5 demographic cohorts, translating raw sensor streams into 6 actionable operational decisions.",
+    metrics: [
+      { label: "Cohort", value: "150 Workouts" },
+      { label: "Expended", value: "70,000+ Cal" },
+    ],
+    image: "/projects/fitness-analytics.webp?v=2",
+    bullets: [
+      "6-stage data science pipeline: multi-channel ingestion (wearables, IoT, logs), ETL deduplication, and physiological bounds checking",
+      "Power BI executive suite with caloric trend curves, heart rate zone intensity profiles, and cross-attribute slicers",
+      "Actionable discoveries: HIIT achieves 162 bpm peak intensity; cardio delivers 12 cal/min; 50-minute blocks optimize burn vs exertion",
+    ],
+    tags: ["Power BI", "Excel", "Data Pipeline", "IoT Telemetry", "Health Analytics"],
+    lead: "Power BI",
+    links: [
+      {
+        label: "View Executive Presentation (PDF)",
+        url: "/Fitness_Workout_Analytics.pdf",
+        primary: true,
+      },
+    ],
+    isFlagship: false,
+  },
+  {
+    no: "07",
+    category: "sql",
+    badge: "Epidemiological Analysis",
+    sector: "Public Health",
+    title: "COVID-19 Data Exploration",
+    org: "Public Health",
+    intro:
+      "Explored global COVID-19 datasets in SQL, calculating infection velocity, mortality ratios, and vaccination coverage across territories.",
+    metrics: [
+      { label: "Technique", value: "CTEs & Windows" },
+      { label: "Coverage", value: "Global" },
+    ],
+    bullets: [
+      "Multi-table CTEs, joins, window functions and rolling aggregations",
+      "Infection-rate analysis across regions and demographics",
+      "Vaccination progression and longitudinal tracking",
+    ],
+    tags: ["SQL", "Data Exploration", "Window Functions"],
+    lead: "SQL",
+    isFlagship: false,
+  },
+  {
+    no: "08",
+    category: "sql",
+    badge: "Modular ML Analytics",
+    sector: "Python Analytics",
+    title: "Health Metrics Classification System",
+    org: "Python Analytics",
+    intro:
+      "Modular Python data pipeline that processes biometric inputs, executes vectorized Pandas transformations, and categorizes health risk scores.",
+    metrics: [
+      { label: "Stack", value: "Pandas & Python" },
+      { label: "Visuals", value: "Matplotlib" },
+    ],
+    bullets: [
+      "Modular Python architecture and automated Pandas ETL",
+      "Multi-variable health scoring and classification algorithms",
+      "Distribution analysis, outlier detection and Matplotlib visuals",
+    ],
+    tags: ["Python", "Pandas", "Matplotlib"],
+    lead: "Python",
+    isFlagship: false,
+  },
+  {
+    no: "09",
+    category: "product",
+    badge: "AI Exam Simulation Engine",
+    sector: "EdTech · AI Products",
+    title: "CertliAI — AI-Powered Certification Exam Platform",
+    org: "Dataleum",
+    intro:
+      "Full-length, timed mock exams that mirror real certification testing. Built with auto-save, proctoring, and instant diagnostics — all in one platform.",
+    metrics: [
+      { label: "Type", value: "Live Product" },
+      { label: "Domain", value: "EdTech / AI" },
+    ],
+    image: "/projects/certliai.webp",
+    domainUrl: "certliai.dataleum.com",
+    bullets: [
+      "Exam simulation engine with full-length timed mock exams and real test mirroring",
+      "Auto-save, proctoring, and instant diagnostic feedback built into the platform",
+      "Built and shipped end-to-end as a live product under Dataleum",
+    ],
+    tags: ["Product Development", "AI", "EdTech", "SaaS"],
+    lead: "Product Development",
+    link: "https://certliai.dataleum.com/",
+    links: [{ label: "View Live Product", url: "https://certliai.dataleum.com/", primary: true }],
+    isFlagship: false,
+  },
+  {
+    no: "10",
+    category: "product",
+    badge: "AI Language Learning App",
+    sector: "EdTech · African Languages",
+    title: "HeritageVoice — Speak Nigerian Languages with Confidence",
+    org: "HeritageVoice.ai",
+    intro:
+      "Learn to speak Yorùbá, Igbo, and Hausa from your first minute. Hear a native speaker, say the phrase, and see exactly what the AI speech model understood.",
+    metrics: [
+      { label: "Languages", value: "Yorùbá, Igbo, Hausa" },
+      { label: "Type", value: "Live App" },
+    ],
+    image: "/projects/heritagevoice.webp",
+    domainUrl: "heritagevoice.vercel.app",
+    bullets: [
+      "AI speech recognition engine that processes Nigerian language pronunciation in real time",
+      "Native speaker audio + instant model feedback loop for confident speaking practice",
+      "Built and shipped end-to-end — from concept to live product",
+    ],
+    tags: ["Product Development", "AI", "Speech Recognition", "African Languages", "EdTech"],
+    lead: "Product Development",
+    link: "https://heritagevoice.vercel.app",
+    links: [{ label: "View Live App", url: "https://heritagevoice.vercel.app", primary: true }],
+    isFlagship: false,
+  },
+];
+
+export const reports = [
+  {
+    no: "01",
+    sector: "Media & Entertainment",
+    title: "Skit Makers Report Q1 & Q2 '26",
+    org: "Dataleum",
+    intro:
+      "Managed the project end-to-end while leading the analysis, dashboard development and report production.",
+    bullets: [
+      "Project Management and team coordination",
+      "Data analysis and dashboard creation",
+      "Report design and industry insights",
+    ],
+    tags: ["Project Management", "Data Analysis", "Dashboarding"],
+    lead: "Project Management",
+    link: "https://dataleum.com/wp-content/uploads/2026/07/Dataleum-Q2-2026-Skit-Makers-Report.pdf",
+  },
+  {
+    no: "02",
+    sector: "Human Resources",
+    title: "Tech Attrition Report",
+    org: "Dataleum",
+    intro:
+      "Analyzed HR data to identify patterns in technology talent attrition, retention and hiring dynamics.",
+    bullets: [
+      "HR intelligence analysis",
+      "Data visualization and reporting",
+      "Strategic talent insights",
+    ],
+    tags: ["HR Analytics", "Data Analysis", "Reporting"],
+    lead: "Data Analysis",
+    link: "https://dataleum.com/wp-content/uploads/2026/05/HR-Intelligence-Report-May-2026.pdf",
+  },
+  {
+    no: "03",
+    sector: "Technology Policy",
+    title: "AI Governance in Africa",
+    org: "Dataleum",
+    intro:
+      "Research report on responsible AI innovation, assessing the trillion-dollar growth potential and governance landscape across Africa.",
+    bullets: [
+      "AI policy research and analysis",
+      "Economic impact assessment",
+      "Responsible innovation frameworks",
+    ],
+    tags: ["Research", "AI Governance", "Strategy"],
+    lead: "Research",
+    link: "https://dataleum.com/ai-governance-in-africa-responsible-innovation-and-trillion-dollar-growth/",
+  },
+  {
+    no: "04",
+    sector: "Data Privacy",
+    title: "Data Protection in Africa",
+    org: "Dataleum",
+    intro:
+      "Explored how Africa is redefining data protection in 2026, analyzing regulatory changes and compliance strategies.",
+    bullets: [
+      "Regulatory and compliance research",
+      "Data privacy frameworks",
+      "Strategic industry insights",
+    ],
+    tags: ["Research", "Data Privacy", "Strategy"],
+    lead: "Research",
+    link: "https://dataleum.com/how-africa-is-redefining-data-protection-in-2026/",
+  },
+  {
+    no: "05",
+    sector: "Business Strategy",
+    title: "AI Value Abyss",
+    org: "Dataleum",
+    intro:
+      "Investigated what West African SMEs get wrong about AI adoption and how to bridge the value gap.",
+    bullets: [
+      "SME market analysis",
+      "AI adoption barriers and solutions",
+      "Strategic business recommendations",
+    ],
+    tags: ["Research", "Business Strategy", "AI"],
+    lead: "Business Strategy",
+    link: "https://dataleum.com/ai-value-abyss-what-west-african-smes-get-wrong/",
+  },
+];
+
+export const roles = [
+  {
+    period: "Feb 2026 — Present",
+    title: "Research, Strategy & Intelligence Analyst",
+    org: "Dataleum · Lagos",
+    note: "Driving solutions across research, data, AI and technology, while leading analytics projects, developing new products and services, and providing consulting and capacity-building solutions for organizations including Access Bank, FMN and One Acre Fund.",
+  },
+  {
+    period: "Mar 2025 — Feb 2026",
+    title: "Business Strategy Analyst",
+    org: "NoemDek · Lagos",
+    note: "Energy, healthcare and consumer-facing initiatives — financial modelling, market research, due diligence, product requirements and grant proposals.",
+  },
+  {
+    period: "Sep 2025 — Dec 2025",
+    title: "Business Analyst",
+    org: "YouBloom · Remote",
+    note: "Connected product, design and engineering — turning user feedback and business requirements into prioritized product decisions and roadmap support.",
+  },
+  {
+    period: "Dec 2024",
+    title: "BI Analyst — Simulation",
+    org: "PwC · Forage",
+    note: "Built executive Power BI dashboards to investigate workforce and leadership trends, identify key drivers and develop recommendations.",
+  },
+  {
+    period: "Jul 2024 — Oct 2024",
+    title: "Data Analytics & Visualization Intern — Simulation",
+    org: "Accenture · Forage",
+    note: "Cleaned and joined seven datasets to identify the content categories driving engagement, and translated findings into recommendations.",
+  },
+  {
+    period: "Aug 2022 — Oct 2022",
+    title: "Data & IT Intern",
+    org: "Fibernet · Ogun",
+    note: "Supported database operations and documentation for a live student-management system, making processes usable for non-technical staff.",
+  },
+];
+
+export const certs = [
+  "Microsoft Power BI Data Analyst",
+  "Microsoft AI Business Professional",
+  "Microsoft Fabric Analytics Engineer",
+  "Google Cloud Generative AI Leader",
+  "Microsoft AI Fluency",
+  "Google Cloud Google Sheets Certified",
+  "AWS / Udacity AI Practitioner",
+  "DataCamp Data Analyst Associate",
+  "DataCamp Data Literacy",
+  "DSN Python for Data Science & ML",
+  "HackerRank Software Engineering",
+  "Dataleum Project Management",
+  "Treford Technical Project Manager",
+  "Ethical Researcher — University of the People",
+];
+
+export const awards = [
+  { name: "Innovator of the Quarter — Dataleum", year: "2026" },
+  { name: "3x Best Graduating Student — Dataleum Academy", year: "2026" },
+  { name: "Tech Savvy of the Year, Nominee — Bowen Awards", year: "2024" },
+  { name: "Winner — National IT Competition", year: "2023" },
+  { name: "First Runner-Up — BCMQ Competition", year: "2022" },
+];
+
+export const affiliations = [
+  {
+    name: "ComputeX",
+    role: "Program Coordinator / PM",
+    desc: "Orchestrating technical programs and managing end-to-end project lifecycles to drive impactful tech initiatives.",
+  },
+  {
+    name: "FSI (Financial Services Innovators)",
+    role: "Ambassador",
+    desc: "Advocating for financial inclusion and empowering the fintech community through grassroots innovation.",
+  },
+  {
+    name: "Polygon Guild",
+    role: "Contributor · Campus Tour",
+    desc: "Driving Web3 education and onboarding the next generation of builders across university campuses.",
+  },
+  {
+    name: "HOGGOS",
+    role: "Part-Time Tutor",
+    desc: "Mentoring students and breaking down complex topics to build a strong foundation in core technical subjects.",
+  },
+  {
+    name: "Dataleum",
+    role: "Data Analytics Facilitator",
+    desc: "Leading hands-on AI and data analytics sessions to upskill individuals and organizations across different industries, including Access Bank, Myrtle, Dangote, FMN, and One Acre Fund.",
+  },
+  {
+    name: "Association of Responsible AI (ARAI)",
+    role: "Subject Matter Expert",
+    desc: "Providing expert guidance on AI governance, ethics, and developing responsible implementation frameworks.",
+  },
+];

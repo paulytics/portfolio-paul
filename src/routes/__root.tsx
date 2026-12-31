@@ -7,11 +7,14 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence } from "framer-motion";
+import { useCallback, useState, type ReactNode } from "react";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
 import Preloader from "../components/Preloader";
+import { IntroContext } from "../components/site/intro";
+import { SmoothScroll, ScrollProgress } from "../components/site/SmoothScroll";
+import { Cursor } from "../components/site/Cursor";
 
 function NotFoundComponent() {
   return (
@@ -91,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Inter+Tight:wght@300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.ico?v=5", sizes: "any" },
       { rel: "icon", href: "/favicon.png?v=5", type: "image/png" },
@@ -122,22 +125,23 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-  }, [isLoading]);
+  const finishIntro = useCallback(() => setIsLoading(false), []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AnimatePresence mode="wait">
-        {isLoading && <Preloader key="preloader" onComplete={() => setIsLoading(false)} />}
-      </AnimatePresence>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MotionConfig reducedMotion="user">
+        <IntroContext.Provider value={!isLoading}>
+          <SmoothScroll locked={isLoading} />
+          <AnimatePresence>
+            {isLoading && <Preloader key="preloader" onComplete={finishIntro} />}
+          </AnimatePresence>
+          <ScrollProgress />
+          <Cursor />
+          <div className="grain" aria-hidden />
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </IntroContext.Provider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

@@ -1,65 +1,89 @@
-import { useRef, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-function Particles({ count = 120 }: { count?: number }) {
-  const mesh = useRef<THREE.Points>(null!);
-  const mouse = useRef({ x: 0, y: 0 });
+const SIGNAL = new THREE.Color("#e2622f");
+const PAPER = new THREE.Color("#f6f2ea");
 
-  const [positions, sizes, speeds] = useMemo(() => {
+/** A rolling field of points — a "data terrain" that ripples under the pointer. */
+function Terrain({ cols, rows }: { cols: number; rows: number }) {
+  const ref = useRef<THREE.Points>(null!);
+  const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const sep = 0.2;
+  const count = cols * rows;
+
+  const [positions, colors, base] = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const sz = new Float32Array(count);
-    const sp = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 8;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 6;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 4;
-      sz[i] = Math.random() * 2 + 0.5;
-      sp[i] = Math.random() * 0.3 + 0.05;
-    }
-    return [pos, sz, sp];
-  }, [count]);
-
-  useFrame((_state, delta) => {
-    if (!mesh.current) return;
-    const posArr = mesh.current.geometry.attributes.position.array as Float32Array;
-    for (let i = 0; i < count; i++) {
-      posArr[i * 3 + 1] += speeds[i] * delta;
-      // Reset when particle drifts too high
-      if (posArr[i * 3 + 1] > 3.5) {
-        posArr[i * 3 + 1] = -3.5;
-        posArr[i * 3] = (Math.random() - 0.5) * 8;
+    const col = new Float32Array(count * 3);
+    const b = new Float32Array(count * 2);
+    const c = new THREE.Color();
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const k = j * cols + i;
+        const x = (i - cols / 2) * sep;
+        const z = (j - rows / 2) * sep;
+        pos[k * 3] = x;
+        pos[k * 3 + 2] = z;
+        b[k * 2] = x;
+        b[k * 2 + 1] = z;
+        // far rows fade toward paper, near rows glow signal
+        const depth = j / rows;
+        c.copy(PAPER).lerp(SIGNAL, Math.pow(depth, 1.4));
+        const fade = 0.25 + depth * 0.75;
+        col[k * 3] = c.r * fade;
+        col[k * 3 + 1] = c.g * fade;
+        col[k * 3 + 2] = c.b * fade;
       }
     }
-    mesh.current.geometry.attributes.position.needsUpdate = true;
+    return [pos, col, b];
+  }, [cols, rows, count]);
 
-    // Subtle mouse parallax
-    mesh.current.rotation.y += (mouse.current.x * 0.05 - mesh.current.rotation.y) * 0.02;
-    mesh.current.rotation.x += (mouse.current.y * 0.03 - mesh.current.rotation.x) * 0.02;
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      pointer.current.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.current.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    const p = pointer.current;
+    p.x += (p.tx - p.x) * 0.05;
+    p.y += (p.ty - p.y) * 0.05;
+    const mx = p.x * (cols * sep) * 0.45;
+    const mz = p.y * (rows * sep) * 0.5;
+    const attr = ref.current.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const arr = attr.array as Float32Array;
+    for (let k = 0; k < count; k++) {
+      const x = base[k * 2]!;
+      const z = base[k * 2 + 1]!;
+      const dx = x - mx;
+      const dz = z - mz;
+      const d2 = dx * dx + dz * dz;
+      const ripple = Math.sin(Math.sqrt(d2) * 3 - t * 3) * Math.exp(-d2 * 0.25) * 0.35;
+      arr[k * 3 + 1] =
+        Math.sin(x * 0.55 + t * 0.6) * 0.32 +
+        Math.cos(z * 0.8 + t * 0.45) * 0.24 +
+        Math.sin((x + z) * 0.3 + t * 0.3) * 0.2 +
+        ripple;
+    }
+    attr.needsUpdate = true;
+    ref.current.rotation.y = p.x * 0.08;
   });
 
   return (
-    <points
-      ref={mesh}
-      onPointerMove={(e) => {
-        mouse.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-        mouse.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
-      }}
-    >
+    <points ref={ref} position={[0, -1.2, 0]}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={positions}
-          itemSize={3}
-        />
-        <bufferAttribute attach="attributes-size" count={count} array={sizes} itemSize={1} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.035}
-        color="#d4622a"
+        size={0.028}
+        vertexColors
         transparent
-        opacity={0.55}
+        opacity={0.9}
         sizeAttenuation
         depthWrite={false}
         blending={THREE.AdditiveBlending}
@@ -68,56 +92,27 @@ function Particles({ count = 120 }: { count?: number }) {
   );
 }
 
-function FloatingRing() {
-  const ref = useRef<THREE.Mesh>(null!);
+export default function HeroScene({ active = true }: { active?: boolean }) {
+  const [dims, setDims] = useState<{ cols: number; rows: number } | null>(null);
 
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const t = clock.getElapsedTime();
-    ref.current.rotation.x = Math.sin(t * 0.15) * 0.3 + 0.5;
-    ref.current.rotation.y = t * 0.08;
-    ref.current.rotation.z = Math.cos(t * 0.1) * 0.15;
-  });
+  useEffect(() => {
+    const small = window.innerWidth < 768;
+    setDims(small ? { cols: 60, rows: 36 } : { cols: 96, rows: 46 });
+  }, []);
 
-  return (
-    <mesh ref={ref} position={[1.5, 0, -1]}>
-      <torusGeometry args={[1.4, 0.015, 16, 80]} />
-      <meshBasicMaterial color="#d4622a" transparent opacity={0.15} />
-    </mesh>
-  );
-}
-
-function SecondRing() {
-  const ref = useRef<THREE.Mesh>(null!);
-
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const t = clock.getElapsedTime();
-    ref.current.rotation.x = Math.cos(t * 0.12) * 0.4 + 0.3;
-    ref.current.rotation.y = t * -0.06;
-    ref.current.rotation.z = Math.sin(t * 0.08) * 0.2;
-  });
+  if (!dims) return null;
 
   return (
-    <mesh ref={ref} position={[1.5, 0.2, -0.5]}>
-      <torusGeometry args={[1.0, 0.01, 16, 60]} />
-      <meshBasicMaterial color="#f6f2ea" transparent opacity={0.08} />
-    </mesh>
-  );
-}
-
-export default function HeroScene() {
-  return (
-    <div className="pointer-events-none absolute inset-0" style={{ zIndex: 1 }}>
+    <div className="pointer-events-none absolute inset-0" aria-hidden>
       <Canvas
-        camera={{ position: [0, 0, 5], fov: 45 }}
+        camera={{ position: [0, 1.4, 6], fov: 50 }}
         dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true }}
-        style={{ pointerEvents: "auto" }}
+        frameloop={active ? "always" : "never"}
+        gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ camera }) => camera.lookAt(0, -0.6, 0)}
       >
-        <Particles count={100} />
-        <FloatingRing />
-        <SecondRing />
+        <fog attach="fog" args={["#1d1b18", 4, 13]} />
+        <Terrain cols={dims.cols} rows={dims.rows} />
       </Canvas>
     </div>
   );
