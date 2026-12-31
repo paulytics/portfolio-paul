@@ -24,6 +24,7 @@
   --color-mute: var(--mute);
   --color-line: var(--line);
   --color-signal: var(--signal);
+  --color-surface: var(--surface);
   --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -78,6 +79,10 @@
   --mute: oklch(0.62 0.021 76);
   --line: oklch(0.27 0.008 80);
   --signal: oklch(0.65 0.222 34);
+  /* raised card colour inside dark sections */
+  --surface: oklch(0.225 0.006 80);
+  /* background of the "feature" sections (dark by default) */
+  --section: var(--ink);
   --background: var(--paper);
   --foreground: var(--ink);
 
@@ -178,6 +183,41 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* ── Light mode ─────────────────────────────────────────
+ * Sections marked .theme-invert are dark in dark mode. In light mode they
+ * swap ink/paper so they become near-white with dark text, while cream
+ * (bg-paper) sections stay cream. .theme-lock restores the dark palette for
+ * artwork that must keep its own colours (covers, code windows).
+ */
+html.light {
+  --signal: oklch(0.62 0.22 34);
+  --section: oklch(0.99 0.004 85);
+  color-scheme: light;
+}
+html.light body {
+  background-color: oklch(0.99 0.004 85);
+}
+html.light .theme-invert {
+  --ink: oklch(0.99 0.004 85);
+  --paper: oklch(0.17 0.006 80);
+  --surface: oklch(1 0 0);
+}
+html.light .theme-lock {
+  --ink: oklch(0.16 0.006 80);
+  --paper: oklch(0.958 0.014 84);
+  --surface: oklch(0.225 0.006 80);
+}
+html.light .grain {
+  opacity: 0.045;
+}
+
+/* circular reveal when switching theme (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* ── Global polish ──────────────────────────────────────── */
 body {
   font-family: var(--font-sans);
@@ -209,12 +249,24 @@ html.has-cursor * {
   animation: grain 1s steps(6) infinite;
 }
 @keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-4%, 3%); }
-  40% { transform: translate(3%, -5%); }
-  60% { transform: translate(-6%, -2%); }
-  80% { transform: translate(5%, 4%); }
-  100% { transform: translate(0, 0); }
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4%, 3%);
+  }
+  40% {
+    transform: translate(3%, -5%);
+  }
+  60% {
+    transform: translate(-6%, -2%);
+  }
+  80% {
+    transform: translate(5%, 4%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
 }
 
 .text-outline {
@@ -226,17 +278,28 @@ html.has-cursor * {
   animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--signal) 60%, transparent); }
-  50% { box-shadow: 0 0 0 6px transparent; }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--signal) 60%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
 }
 
 .spin-slow {
   animation: spin 14s linear infinite;
 }
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .spin-slow, .pulse-dot { animation: none; }
+  .grain,
+  .spin-slow,
+  .pulse-dot {
+    animation: none;
+  }
 }

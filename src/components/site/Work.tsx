@@ -56,7 +56,7 @@ function FlagshipCard({
     <div className={stack ? "sticky top-0 flex h-screen items-center" : ""}>
       <motion.article
         style={{ scale, top: stack ? `${i * 26}px` : 0 }}
-        className="relative w-full origin-top overflow-hidden rounded-[1.75rem] border border-paper/10 bg-[#1f1d1a] text-paper shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] lg:rounded-[2.25rem]"
+        className="relative w-full origin-top overflow-hidden rounded-[1.75rem] border border-paper/10 bg-surface text-paper shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] lg:rounded-[2.25rem]"
       >
         <motion.div
           style={{ opacity: dim }}
@@ -118,7 +118,7 @@ function FlagshipCard({
               {p.metrics.length > 2 ? (
                 <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-paper/10 bg-paper/10">
                   {p.metrics.map((m) => (
-                    <div key={m.label} className="bg-[#1f1d1a] p-3">
+                    <div key={m.label} className="bg-surface p-3">
                       <p className="font-display text-xl font-semibold tracking-[-0.03em] text-signal">
                         {m.value}
                       </p>
@@ -293,7 +293,7 @@ function CodeVisual({ no }: { no: string }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_80%_0%,color-mix(in_oklch,var(--signal)_22%,transparent),transparent_55%)] p-5 sm:p-7">
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(246,242,234,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(246,242,234,0.04)_1px,transparent_1px)] bg-[size:28px_28px]" />
-      <div className="relative h-full overflow-hidden rounded-xl border border-paper/10 bg-ink/80 shadow-2xl backdrop-blur transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-1 group-hover:scale-[1.03]">
+      <div className="theme-lock relative h-full overflow-hidden rounded-xl border border-paper/10 bg-ink/80 shadow-2xl backdrop-blur transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-1 group-hover:scale-[1.03]">
         <div className="flex items-center gap-2 border-b border-paper/10 px-4 py-2.5">
           <span className="size-2 rounded-full bg-paper/20" />
           <span className="size-2 rounded-full bg-paper/20" />
@@ -345,7 +345,7 @@ function ExploreCard({ p, i }: { p: ProjectItem; i: number }) {
           e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
           e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
         }}
-        className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-paper/10 bg-[#1f1d1a] transition-colors duration-500 hover:border-paper/25"
+        className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-paper/10 bg-surface transition-colors duration-500 hover:border-paper/25"
       >
         {/* pointer spotlight */}
         <span className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(500px_circle_at_var(--mx)_var(--my),color-mix(in_oklch,var(--signal)_12%,transparent),transparent_45%)]" />
@@ -359,7 +359,7 @@ function ExploreCard({ p, i }: { p: ProjectItem; i: number }) {
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1f1d1a] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
             </>
           ) : (
             <CodeVisual no={p.no} />
@@ -430,7 +430,7 @@ export function Work() {
   const rest = visible.filter((p) => !flagship.includes(p));
 
   return (
-    <section id="work" className="relative bg-ink text-paper">
+    <section id="work" className="theme-invert relative bg-ink text-paper">
       <div className="mx-auto max-w-[1600px] px-5 pb-24 pt-28 sm:px-8 lg:pt-40">
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div>

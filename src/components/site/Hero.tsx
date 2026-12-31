@@ -22,7 +22,7 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper"
+      className="theme-invert relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper"
     >
       <Suspense fallback={null}>
         <motion.div

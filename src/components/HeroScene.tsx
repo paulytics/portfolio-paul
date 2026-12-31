@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { useTheme } from "./site/theme";
 
 const SIGNAL = new THREE.Color("#e2622f");
 const PAPER = new THREE.Color("#f6f2ea");
+const INK = new THREE.Color("#3a352f");
 
 /** A rolling field of points: a "data terrain" that ripples under the pointer. */
-function Terrain({ cols, rows }: { cols: number; rows: number }) {
+function Terrain({ cols, rows, light }: { cols: number; rows: number; light: boolean }) {
   const ref = useRef<THREE.Points>(null!);
   const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
   const sep = 0.2;
@@ -28,15 +30,16 @@ function Terrain({ cols, rows }: { cols: number; rows: number }) {
         b[k * 2 + 1] = z;
         // far rows fade toward paper, near rows glow signal
         const depth = j / rows;
-        c.copy(PAPER).lerp(SIGNAL, Math.pow(depth, 1.4));
-        const fade = 0.25 + depth * 0.75;
+        c.copy(light ? INK : PAPER).lerp(SIGNAL, Math.pow(depth, 1.4));
+        // additive glow fades with depth on dark; on light, colours stay solid
+        const fade = light ? 1 : 0.25 + depth * 0.75;
         col[k * 3] = c.r * fade;
         col[k * 3 + 1] = c.g * fade;
         col[k * 3 + 2] = c.b * fade;
       }
     }
     return [pos, col, b];
-  }, [cols, rows, count]);
+  }, [cols, rows, count, light]);
 
   useEffect(() => {
     const move = (e: PointerEvent) => {
@@ -83,16 +86,17 @@ function Terrain({ cols, rows }: { cols: number; rows: number }) {
         size={0.028}
         vertexColors
         transparent
-        opacity={0.9}
+        opacity={light ? 0.75 : 0.9}
         sizeAttenuation
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={light ? THREE.NormalBlending : THREE.AdditiveBlending}
       />
     </points>
   );
 }
 
 export default function HeroScene({ active = true }: { active?: boolean }) {
+  const light = useTheme().theme === "light";
   const [dims, setDims] = useState<{ cols: number; rows: number } | null>(null);
 
   useEffect(() => {
@@ -111,8 +115,8 @@ export default function HeroScene({ active = true }: { active?: boolean }) {
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ camera }) => camera.lookAt(0, -0.6, 0)}
       >
-        <fog attach="fog" args={["#1d1b18", 4, 13]} />
-        <Terrain cols={dims.cols} rows={dims.rows} />
+        <fog attach="fog" args={[light ? "#fcfaf6" : "#1d1b18", 4, 13]} />
+        <Terrain key={light ? "l" : "d"} cols={dims.cols} rows={dims.rows} light={light} />
       </Canvas>
     </div>
   );

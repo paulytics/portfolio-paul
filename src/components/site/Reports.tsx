@@ -226,7 +226,7 @@ function Cover({ r, i }: { r: (typeof reports)[number]; i: number }) {
           ry.set(0);
         }}
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className={`group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[1.25rem] p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] ${c.bg} ${c.text}`}
+        className={`theme-lock group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[1.25rem] p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] ${c.bg} ${c.text}`}
       >
         {/* spine shading + glare */}
         <span className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/20 to-transparent" />
@@ -278,7 +278,7 @@ function Cover({ r, i }: { r: (typeof reports)[number]; i: number }) {
 
 export function Reports() {
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
+    <section className="theme-invert relative overflow-hidden bg-ink text-paper">
       <div className="mx-auto max-w-[1600px] px-5 pb-32 pt-8 sm:px-8">
         <div className="mb-14 grid grid-cols-12 items-end gap-6 border-t border-paper/15 pt-16">
           <div className="col-span-12 lg:col-span-8">

@@ -15,6 +15,7 @@ import Preloader from "../components/Preloader";
 import { IntroContext } from "../components/site/intro";
 import { SmoothScroll, ScrollProgress } from "../components/site/SmoothScroll";
 import { Cursor } from "../components/site/Cursor";
+import { ThemeProvider, themeInitScript } from "../components/site/theme";
 
 function NotFoundComponent() {
   return (
@@ -110,8 +111,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
       </head>
       <body>
@@ -130,17 +132,19 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
-        <IntroContext.Provider value={!isLoading}>
-          <SmoothScroll locked={isLoading} />
-          <AnimatePresence>
-            {isLoading && <Preloader key="preloader" onComplete={finishIntro} />}
-          </AnimatePresence>
-          <ScrollProgress />
-          <Cursor />
-          <div className="grain" aria-hidden />
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </IntroContext.Provider>
+        <ThemeProvider>
+          <IntroContext.Provider value={!isLoading}>
+            <SmoothScroll locked={isLoading} />
+            <AnimatePresence>
+              {isLoading && <Preloader key="preloader" onComplete={finishIntro} />}
+            </AnimatePresence>
+            <ScrollProgress />
+            <Cursor />
+            <div className="grain" aria-hidden />
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </IntroContext.Provider>
+        </ThemeProvider>
       </MotionConfig>
     </QueryClientProvider>
   );

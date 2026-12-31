@@ -13,7 +13,7 @@ export function MarqueeBands() {
   return (
     <section
       aria-hidden
-      className="relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,var(--ink)_50%,var(--paper)_50%)] py-16 sm:py-24"
+      className="relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,var(--section)_50%,var(--paper)_50%)] py-16 sm:py-24"
     >
       <div className="-rotate-[3deg] scale-110 bg-signal py-3 text-ink sm:py-4">
         <VelocityMarquee baseVelocity={-2.5}>

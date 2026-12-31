@@ -36,7 +36,7 @@ function Index() {
   return (
     <>
       <Nav />
-      <main className="bg-ink text-paper">
+      <main>
         <Hero />
         <MarqueeBands />
         <About />

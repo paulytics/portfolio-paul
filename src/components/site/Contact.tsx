@@ -31,7 +31,11 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="relative overflow-hidden bg-ink text-paper">
+    <section
+      id="contact"
+      ref={ref}
+      className="theme-invert relative overflow-hidden bg-ink text-paper"
+    >
       <motion.div
         style={{ y }}
         className="mx-auto flex min-h-[100svh] max-w-[1600px] flex-col px-5 pt-28 sm:px-8"
@@ -59,7 +63,7 @@ export function Contact() {
                 <motion.a
                   href={`mailto:${EMAIL}`}
                   style={{ scale: circle }}
-                  className="group relative flex size-[min(56vw,240px)] items-center justify-center overflow-hidden rounded-full bg-signal text-ink"
+                  className="theme-lock group relative flex size-[min(56vw,240px)] items-center justify-center overflow-hidden rounded-full bg-signal text-ink"
                 >
                   <span className="absolute inset-0 scale-0 rounded-full bg-paper transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100" />
                   <span className="relative flex flex-col items-center gap-2 font-display text-2xl font-semibold tracking-[-0.03em]">

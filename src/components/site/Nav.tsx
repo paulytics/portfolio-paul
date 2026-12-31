@@ -3,6 +3,45 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { RollText } from "./kinetic";
 import { scrollToTarget } from "./SmoothScroll";
 import { easeExpo, easeInOut, useIntroDone } from "./intro";
+import { useTheme } from "./theme";
+
+function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const light = theme === "light";
+  return (
+    <button
+      onClick={(e) => toggle(e)}
+      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+      title={light ? "Dark mode" : "Light mode"}
+      className="relative flex size-8 items-center justify-center overflow-hidden rounded-full border border-current/40 transition-colors hover:border-current"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.svg
+          key={theme}
+          viewBox="0 0 24 24"
+          className="size-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.6}
+          strokeLinecap="round"
+          initial={{ y: 14, rotate: -90, opacity: 0 }}
+          animate={{ y: 0, rotate: 0, opacity: 1 }}
+          exit={{ y: -14, rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.3, ease: easeExpo }}
+        >
+          {light ? (
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+          ) : (
+            <>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </>
+          )}
+        </motion.svg>
+      </AnimatePresence>
+    </button>
+  );
+}
 
 const links = [
   { label: "Work", href: "#work" },
@@ -73,25 +112,29 @@ export function Nav() {
                 <RollText>{l.label}</RollText>
               </button>
             ))}
+            <ThemeToggle />
           </nav>
 
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="flex items-center gap-2 md:hidden"
-            aria-expanded={open}
-          >
-            <span>{open ? "Close" : "Menu"}</span>
-            <span className="relative block h-2 w-5">
-              <motion.span
-                className="absolute left-0 top-0 h-px w-full bg-current"
-                animate={open ? { rotate: 45, top: 4 } : { rotate: 0, top: 0 }}
-              />
-              <motion.span
-                className="absolute bottom-0 left-0 h-px w-full bg-current"
-                animate={open ? { rotate: -45, bottom: 3 } : { rotate: 0, bottom: 0 }}
-              />
-            </span>
-          </button>
+          <div className="flex items-center gap-4 md:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="flex items-center gap-2"
+              aria-expanded={open}
+            >
+              <span>{open ? "Close" : "Menu"}</span>
+              <span className="relative block h-2 w-5">
+                <motion.span
+                  className="absolute left-0 top-0 h-px w-full bg-current"
+                  animate={open ? { rotate: 45, top: 4 } : { rotate: 0, top: 0 }}
+                />
+                <motion.span
+                  className="absolute bottom-0 left-0 h-px w-full bg-current"
+                  animate={open ? { rotate: -45, bottom: 3 } : { rotate: 0, bottom: 0 }}
+                />
+              </span>
+            </button>
+          </div>
         </div>
       </motion.header>
 

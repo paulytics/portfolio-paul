@@ -16,7 +16,7 @@ export function TrackRecord({ roles }: { roles: Role[] }) {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="experience" className="relative bg-ink text-paper">
+    <section id="experience" className="theme-invert relative bg-ink text-paper">
       <div className="mx-auto max-w-[1600px] px-5 py-28 sm:px-8 lg:py-40">
         <div className="mb-16 grid grid-cols-12 items-end gap-6">
           <div className="col-span-12 lg:col-span-9">
