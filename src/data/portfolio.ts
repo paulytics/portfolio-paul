@@ -305,6 +305,74 @@ export const projects: ProjectItem[] = [
     links: [{ label: "View Live App", url: "https://heritagevoice.vercel.app", primary: true }],
     isFlagship: false,
   },
+  {
+    no: "11",
+    category: "ai",
+    badge: "AI Agent Workflow",
+    sector: "AI & Automation · Content",
+    title: "AI Content Engine: Research, Write, Approve, Publish",
+    org: "n8n Build",
+    intro:
+      "An n8n agent that takes the next topic from a content calendar, researches it on the web, drafts the post with Gemini and emails it for approval. Approved posts go out to Telegram or arrive as a ready-to-paste LinkedIn draft, and every outcome is logged.",
+    metrics: [
+      { label: "Workflow nodes", value: "19" },
+      { label: "Approval", value: "Human-in-the-loop" },
+      { label: "Channels", value: "Telegram, LinkedIn" },
+    ],
+    bullets: [
+      "Reads the next To Do topic from a Google Sheets content calendar",
+      "Web research with Tavily, summarised and passed to a Gemini-powered AI agent",
+      "Gmail approval step, then routing to Telegram or a LinkedIn draft, with a publishing log",
+    ],
+    tags: ["n8n", "AI Agents", "Gemini", "Tavily", "Google Sheets"],
+    lead: "n8n",
+    isFlagship: false,
+  },
+  {
+    no: "12",
+    category: "ai",
+    badge: "AI Audit Agent",
+    sector: "AI · Data Privacy & Compliance",
+    title: "Ghost Data: Deletion-Audit Agent",
+    org: "HackerRank Orchestrate · Oct 2026",
+    intro:
+      "An agent that proves whether a user's personal data is really gone. It resolves current and past identifiers, rebuilds every record across SQL snapshots, logs, screenshots and PDFs, applies the retention rules, and returns COMPLETE, INCOMPLETE or NOT_APPLICABLE with ordered remediation and verification steps.",
+    metrics: [
+      { label: "Status accuracy", value: "100%", desc: "32/32 public sample cases" },
+      { label: "Step F1", value: "0.974", desc: "Against expected steps" },
+      { label: "Cases audited", value: "518" },
+    ],
+    bullets: [
+      "Identity resolution across current and historical emails, user IDs and SHA-256 hashes",
+      "Claude vision reads screenshots and PDFs; multilingual intent checks catch non-requests",
+      "Flags sync, import and restore jobs that could bring deleted data back",
+    ],
+    tags: ["AI Agents", "Python", "Claude", "Data Privacy", "SQLite"],
+    lead: "AI Agents",
+    isFlagship: false,
+  },
+  {
+    no: "13",
+    category: "ai",
+    badge: "AI Automation",
+    sector: "AI & Automation · Customer Service",
+    title: "Customer Enquiry Automation with Zapier AI",
+    org: "Zapier Build",
+    intro:
+      "Every new customer email is read by AI, which extracts the customer, intent, urgency and a draft reply. Genuine enquiries are routed down three paths: complaints alert the support manager, bulk orders alert sales, and product questions are queued. Everything is logged to Google Sheets.",
+    metrics: [
+      { label: "Fields extracted", value: "7" },
+      { label: "Routing paths", value: "3" },
+    ],
+    bullets: [
+      "Gmail trigger with AI extraction of name, email, category, intent, urgency, action and reply",
+      "Filter drops non-enquiries; Paths route complaints, product enquiries and bulk orders",
+      "Team notifications, a timed delay step and structured logging to Google Sheets",
+    ],
+    tags: ["Zapier", "AI", "Gmail", "Google Sheets"],
+    lead: "Zapier",
+    isFlagship: false,
+  },
 ];
 
 export const reports = [
@@ -509,7 +577,7 @@ export const testimonials = [
     name: "Kamal Dandina",
     credentials: "MBA, MCT",
     title: "Business and Technology (EMEA)",
-    relation: "Senior colleague at Dataleum",
+    relation: "Chief Growth Officer, Dataleum",
     date: "Dec 2026",
     pull: "A natural leader who takes initiative, thinks ahead and inspires confidence.",
     accent: ["leader", "confidence"],

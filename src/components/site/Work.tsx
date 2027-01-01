@@ -211,7 +211,24 @@ function FlagshipStack({ items }: { items: ProjectItem[] }) {
 
 /* ── Explorations: bento grid of image-led cards ─────────────────────── */
 
-const codeArt: Record<string, { file: string; lang: "sql" | "py"; code: string }> = {
+const codeArt: Record<string, { file: string; lang: "sql" | "py" | "json"; code: string }> = {
+  "12": {
+    file: "case_34.audit.json",
+    lang: "json",
+    code: `{
+  "case_id": "case_34",
+  "deletion_status": "INCOMPLETE",
+  "steps": [
+    { "phase": "FINDING",
+      "system_id": "account_service",
+      "state": "PRESENT" },
+    { "phase": "REMEDIATION",
+      "operation": "DELETE_RECORD" },
+    { "phase": "VERIFICATION",
+      "operation": "VERIFY_RECORD_ABSENT" }
+  ]
+}`,
+  },
   "07": {
     file: "covid_exploration.sql",
     lang: "sql",
@@ -287,6 +304,140 @@ function highlight(line: string) {
   });
 }
 
+type FlowNode = { id: string; label: string; x: number; y: number; w: number; hot?: boolean };
+type FlowEdge = [from: string, to: string, route: "h" | "v" | "mid"];
+
+const flowArt: Record<string, { tool: string; h: number; nodes: FlowNode[]; edges: FlowEdge[] }> = {
+  "11": {
+    tool: "n8n · content_engine",
+    h: 230,
+    nodes: [
+      { id: "cal", label: "Content calendar", x: 72, y: 45, w: 118 },
+      { id: "res", label: "Tavily research", x: 205, y: 45, w: 112 },
+      { id: "ai", label: "AI agent · Gemini", x: 330, y: 45, w: 122, hot: true },
+      { id: "mail", label: "Email approval", x: 330, y: 115, w: 122 },
+      { id: "ok", label: "Approved?", x: 205, y: 115, w: 88 },
+      { id: "tg", label: "Telegram post", x: 72, y: 115, w: 118 },
+      { id: "li", label: "LinkedIn draft", x: 205, y: 185, w: 112 },
+      { id: "log", label: "Publishing log", x: 72, y: 185, w: 118 },
+    ],
+    edges: [
+      ["cal", "res", "h"],
+      ["res", "ai", "h"],
+      ["ai", "mail", "v"],
+      ["mail", "ok", "h"],
+      ["ok", "tg", "h"],
+      ["ok", "li", "v"],
+      ["tg", "log", "v"],
+      ["li", "log", "h"],
+    ],
+  },
+  "13": {
+    tool: "zapier · customer_enquiries",
+    h: 270,
+    nodes: [
+      { id: "gm", label: "New Gmail", x: 64, y: 40, w: 96 },
+      { id: "ai", label: "AI extract · 7 fields", x: 200, y: 40, w: 150, hot: true },
+      { id: "f", label: "Filter", x: 336, y: 40, w: 84 },
+      { id: "p", label: "Paths", x: 336, y: 105, w: 84 },
+      { id: "c", label: "Complaint", x: 64, y: 170, w: 104 },
+      { id: "pe", label: "Product", x: 200, y: 170, w: 104 },
+      { id: "b", label: "Bulk order", x: 336, y: 170, w: 104 },
+      { id: "sh", label: "Google Sheets", x: 200, y: 235, w: 122 },
+    ],
+    edges: [
+      ["gm", "ai", "h"],
+      ["ai", "f", "h"],
+      ["f", "p", "v"],
+      ["p", "c", "mid"],
+      ["p", "pe", "mid"],
+      ["p", "b", "v"],
+      ["c", "sh", "mid"],
+      ["pe", "sh", "v"],
+      ["b", "sh", "mid"],
+    ],
+  },
+};
+
+function edgePath(a: FlowNode, b: FlowNode, route: FlowEdge[2]) {
+  if (route === "h") return `M${a.x} ${a.y} H${b.x} V${b.y}`;
+  if (route === "v") return `M${a.x} ${a.y} V${b.y} H${b.x}`;
+  const mid = (a.y + b.y) / 2;
+  return `M${a.x} ${a.y} V${mid} H${b.x} V${b.y}`;
+}
+
+/** Automation workflows: a node graph with data pulses running along each edge. */
+function FlowVisual({ no }: { no: string }) {
+  const art = flowArt[no];
+  if (!art) return null;
+  const byId = Object.fromEntries(art.nodes.map((n) => [n.id, n]));
+  const paths = art.edges.map(([f, t, r]) => edgePath(byId[f]!, byId[t]!, r));
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_20%_0%,color-mix(in_oklch,var(--signal)_20%,transparent),transparent_55%)] p-5 sm:p-7">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(246,242,234,0.09)_1px,transparent_1px)] bg-[size:18px_18px]" />
+      <div className="theme-lock relative flex h-full flex-col overflow-hidden rounded-xl border border-paper/10 bg-ink/80 shadow-2xl backdrop-blur transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-1 group-hover:scale-[1.03]">
+        <div className="flex items-center gap-2 border-b border-paper/10 px-4 py-2.5">
+          <span className="pulse-dot size-2 rounded-full bg-[#3ddc84]" />
+          <span className="ml-1 font-mono text-[10px] text-paper/45">{art.tool}</span>
+          <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.2em] text-paper/30">
+            Active
+          </span>
+        </div>
+        <svg viewBox={`0 0 400 ${art.h}`} className="min-h-0 w-full flex-1 p-3" aria-hidden>
+          {paths.map((d, i) => (
+            <path
+              key={i}
+              d={d}
+              fill="none"
+              stroke="#f6f2ea"
+              strokeOpacity="0.22"
+              strokeWidth="1.2"
+            />
+          ))}
+          {paths.map((d, i) => (
+            <circle key={`p${i}`} r="2.6" fill="var(--signal)" className="motion-reduce:hidden">
+              <animateMotion
+                path={d}
+                dur="1.6s"
+                begin={`${i * 0.45}s`}
+                repeatCount="indefinite"
+                keyPoints="0;1"
+                keyTimes="0;1"
+                calcMode="linear"
+              />
+            </circle>
+          ))}
+          {art.nodes.map((n) => (
+            <g key={n.id}>
+              <rect
+                x={n.x - n.w / 2}
+                y={n.y - 14}
+                width={n.w}
+                height="28"
+                rx="14"
+                fill={n.hot ? "var(--signal)" : "#1d1b17"}
+                stroke={n.hot ? "none" : "#f6f2ea"}
+                strokeOpacity="0.25"
+              />
+              <text
+                x={n.x}
+                y={n.y + 3.5}
+                textAnchor="middle"
+                fontSize="10"
+                fontFamily="JetBrains Mono, monospace"
+                fill={n.hot ? "#14120f" : "#f6f2ea"}
+                fillOpacity={n.hot ? 1 : 0.8}
+              >
+                {n.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 function CodeVisual({ no }: { no: string }) {
   const art = codeArt[no];
   if (!art) return null;
@@ -325,7 +476,7 @@ const spans = [
   "lg:col-span-6",
 ];
 
-function ExploreCard({ p, i }: { p: ProjectItem; i: number }) {
+function ExploreCard({ p, i, solo }: { p: ProjectItem; i: number; solo: boolean }) {
   const href = p.links?.find((l) => l.primary)?.url ?? p.link;
   const Wrapper = href ? "a" : "div";
   return (
@@ -334,7 +485,7 @@ function ExploreCard({ p, i }: { p: ProjectItem; i: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, ease: easeExpo, delay: (i % 2) * 0.08 }}
-      className={`col-span-12 ${spans[i % spans.length]}`}
+      className={`col-span-12 ${solo ? "lg:col-span-12" : spans[i % spans.length]}`}
     >
       <Wrapper
         {...(href
@@ -361,6 +512,8 @@ function ExploreCard({ p, i }: { p: ProjectItem; i: number }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
             </>
+          ) : flowArt[p.no] ? (
+            <FlowVisual no={p.no} />
           ) : (
             <CodeVisual no={p.no} />
           )}
@@ -415,7 +568,12 @@ function ExploreGrid({ items }: { items: ProjectItem[] }) {
   return (
     <div className="grid grid-cols-12 gap-4 lg:gap-5">
       {items.map((p, i) => (
-        <ExploreCard key={p.no} p={p} i={i} />
+        <ExploreCard
+          key={p.no}
+          p={p}
+          i={i}
+          solo={items.length % 2 === 1 && i === items.length - 1}
+        />
       ))}
     </div>
   );
