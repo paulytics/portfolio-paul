@@ -502,3 +502,47 @@ export const affiliations = [
     desc: "Providing expert guidance on AI governance, ethics, and developing responsible implementation frameworks.",
   },
 ];
+
+/** LinkedIn recommendations, quoted verbatim. `pull` is an exact excerpt. */
+export const testimonials = [
+  {
+    name: "Kamal Dandina",
+    credentials: "MBA, MCT",
+    title: "Business and Technology (EMEA)",
+    relation: "Senior colleague at Dataleum",
+    date: "Dec 2026",
+    pull: "A natural leader who takes initiative, thinks ahead and inspires confidence.",
+    accent: ["leader", "confidence"],
+    body: [
+      "I have had the pleasure of working with Paul Femi-Adejobi at Dataleum, and I have come to appreciate his brilliance, innovative thinking and dependability.",
+      "Paul is passionate about technology and has consistently demonstrated an exceptional ability to turn ideas into actionable insights. I have seen him bring these qualities to bear excellently in his role within the Research, Strategy and Intelligence team, contributing thoughtful perspectives and a strong sense of purpose to the work.",
+      "Beyond his technical strengths, Paul is a natural leader who takes initiative, thinks ahead and inspires confidence. He is the kind of professional you can count on to bring both fresh ideas and meaningful execution to the table. I highly recommend him.",
+    ],
+  },
+  {
+    name: "Tamunoibiye Da-Wariboko",
+    credentials: "",
+    title: "Senior Associate, Research Strategy and Intelligence at Dataleum",
+    relation: "Managed Paul directly",
+    date: "Nov 2026",
+    pull: "One of the sharpest and most reliable colleagues I’ve had the pleasure of working with.",
+    accent: ["sharpest", "reliable"],
+    body: [
+      "Paul is one of the sharpest and most reliable colleagues I’ve had the pleasure of working with. He combines strong technical expertise with an exceptional ability to solve problems quickly and effectively. Not only is he someone you can completely trust to get the job done, but he’s also a great teammate whom I’ve learned a lot from. I wholeheartedly recommend him!",
+    ],
+  },
+  {
+    name: "Kayode Ojo",
+    credentials: "",
+    title: "Fellow at Lateef Jakande Leadership Academy",
+    relation: "Managed Paul directly",
+    date: "Nov 2026",
+    pull: "He is an innovator through and through.",
+    accent: ["innovator"],
+    body: [
+      "I had the pleasure of working with Paul for almost a year, and he is an innovator through and through.",
+      "He is hardworking, dedicated, and always willing to go the extra mile. His creativity and problem-solving abilities earned him an Innovation Award, which speaks to the value he brings to any team. Beyond his individual strengths, Paul is a great team player who collaborates well with others, takes feedback positively, and is always willing to learn and improve. He is also genuinely a joy to work with.",
+      "I wholeheartedly recommend Paul for any opportunity that comes his way. I have no doubt that he will be a valuable addition to any team fortunate enough to have him.",
+    ],
+  },
+];

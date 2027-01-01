@@ -5,6 +5,7 @@ import { Hero } from "../components/site/Hero";
 import { About, MarqueeBands } from "../components/site/About";
 import { Work } from "../components/site/Work";
 import { Reports } from "../components/site/Reports";
+import { Testimonials } from "../components/site/Testimonials";
 import { Capabilities } from "../components/site/Capabilities";
 import { TrackRecord } from "../components/TrackRecord";
 import { Affiliations, Recognition } from "../components/site/Recognition";
@@ -44,6 +45,7 @@ function Index() {
         <Reports />
         <Capabilities />
         <TrackRecord roles={roles} />
+        <Testimonials />
         <Recognition />
         <Affiliations />
         <Contact />
