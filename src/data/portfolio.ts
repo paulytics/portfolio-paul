@@ -6,7 +6,7 @@ export interface MetricItem {
 
 export interface ProjectItem {
   no: string;
-  category: "automation" | "ai" | "bi" | "sql";
+  category: "automation" | "ai" | "bi" | "sql" | "web";
   badge: string;
   sector: string;
   title: string;
@@ -363,6 +363,46 @@ export const projects: ProjectItem[] = [
     lead: "Zapier",
     isFlagship: false,
   },
+  {
+    no: "14",
+    category: "web",
+    badge: "Wedding Website",
+    sector: "Web Development · Events",
+    title: "Nkechi & Emmanuel: Wedding Website",
+    org: "Client Project",
+    intro:
+      "A black-and-gold wedding site with a wax-seal envelope invite, RSVP, gifts, a shared photo book and a private dashboard the couple uses to send invites and track guests.",
+    metrics: [],
+    image: "/projects/wedding-site.webp",
+    bullets: [
+      "Personal invites sent by WhatsApp, SMS or email",
+      "RSVP with seat limits, gift list and guest photo uploads",
+      "Couple's dashboard for headcount, gifts and wishes",
+    ],
+    tags: ["Web Development", "JavaScript", "Google Apps Script", "Netlify"],
+    lead: "Web Development",
+    isFlagship: false,
+  },
+  {
+    no: "15",
+    category: "web",
+    badge: "Nonprofit Website · In Progress",
+    sector: "Web Development · Nonprofit",
+    title: "Humanidad Care Foundation Website",
+    org: "Humanidad Care Foundation",
+    intro:
+      "Website for a foundation expanding access to education, healthcare and community support, with donations, volunteer sign-ups, impact stories and an editor the team can update without code.",
+    metrics: [],
+    image: "/projects/humanidad-site.webp",
+    bullets: [
+      "Donate, volunteer and partner forms",
+      "Impact figures, programmes and stories",
+      "Content editor for non-technical staff",
+    ],
+    tags: ["Web Development", "Astro", "CMS", "Netlify"],
+    lead: "Web Development",
+    isFlagship: false,
+  },
 ];
 
 export const reports = [
@@ -521,6 +561,7 @@ export const certs = [
 ];
 
 export const awards = [
+  { name: "Winner, 10alytics Global Hackathon", year: "2026" },
   { name: "Award of Innovation, Dataleum", year: "2026" },
   { name: "3x Best Graduating Student, Dataleum Academy", year: "2026" },
   { name: "Tech Savvy of the Year Nominee, Bowen Awards", year: "2024" },

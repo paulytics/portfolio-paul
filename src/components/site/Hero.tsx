@@ -67,8 +67,8 @@ export function Hero() {
             transition={{ duration: 0.7, ease: easeExpo, delay: 0.3 }}
             className="mt-8 max-w-[48ch] text-pretty text-[clamp(1rem,1.3vw,1.2rem)] leading-relaxed text-paper/65"
           >
-            Tech Consultant (Data &amp; AI). I help businesses drive growth through data-driven
-            insights &amp; AI, working at the intersection of data, technology, strategy and AI.
+            Tech Consultant (Data &amp; AI) and AI-native developer. I help businesses grow with
+            data, AI and the software I build.
           </motion.p>
 
           <motion.div
@@ -141,7 +141,7 @@ export function Hero() {
             animate={intro ? { opacity: 1 } : {}}
             transition={{ delay: 0.55 }}
           >
-            Analyst · Tech Consultant
+            Analyst · Tech Consultant · AI-native Developer
           </motion.span>
           <motion.button
             initial={{ opacity: 0 }}

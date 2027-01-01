@@ -30,6 +30,7 @@ const filters = [
   { id: "ai", label: "AI Agents & Products" },
   { id: "bi", label: "BI & Dashboards" },
   { id: "sql", label: "SQL & Python" },
+  { id: "web", label: "Web Development" },
 ] as const;
 
 /* ── Flagship: sticky stacking card ──────────────────────────────────── */
@@ -611,8 +612,8 @@ export function Work() {
           <div className="max-w-sm">
             <LineReveal>
               <p className="text-pretty leading-relaxed text-paper/60">
-                AI automations, agents, dashboards and analytics, built to answer real business
-                questions.
+                AI automations, agents, dashboards, analytics and websites, built to answer real
+                business questions.
               </p>
             </LineReveal>
             <LayoutGroup id="filters">
@@ -681,7 +682,7 @@ export function Work() {
                       {String(rest.length).padStart(2, "0")}
                     </span>
                     <p className="max-w-[34ch] text-sm leading-relaxed text-paper/50 lg:text-right">
-                      Dashboards, SQL & Python deep-dives, and AI products shipped end-to-end.
+                      Dashboards, SQL & Python, AI products and websites, built end to end.
                     </p>
                   </div>
                 </div>
