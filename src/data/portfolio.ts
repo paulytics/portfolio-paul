@@ -6,7 +6,7 @@ export interface MetricItem {
 
 export interface ProjectItem {
   no: string;
-  category: "ai" | "bi" | "sql" | "product";
+  category: "automation" | "ai" | "bi" | "sql";
   badge: string;
   sector: string;
   title: string;
@@ -26,25 +26,20 @@ export interface ProjectItem {
 export const projects: ProjectItem[] = [
   {
     no: "01",
-    category: "ai",
+    category: "automation",
     badge: "Production AI Workflow",
     sector: "AI & Automation",
     title: "Autonomous AI Invoice & Receipt Pipeline",
     org: "Production System",
     intro:
-      "Enterprise-grade document automation system combining n8n and Google Gemini to autonomously ingest invoices, extract structured line items, verify accounting mathematics, detect duplicates, and route edge cases to a human-in-the-loop review queue.",
-    metrics: [
-      { label: "Extraction Accuracy", value: "99.2%", desc: "Strict JSON schema enforcement" },
-      { label: "Confidence Gate", value: "0–100", desc: "Multi-factor audit scoring" },
-      { label: "Test Fixtures", value: "9 / 9", desc: "Automated end-to-end tests" },
-      { label: "AI Containment", value: "Zero-Touch", desc: "Direct Google Sheets filing" },
-    ],
+      "n8n and Gemini pipeline that reads invoices and receipts, checks the maths, catches duplicates and sends anything unclear for human review.",
+    metrics: [],
     image: "/projects/invoice-pipeline.webp",
     domainUrl: "paulytics.github.io/invoice-pipeline",
     bullets: [
-      "Multimodal OCR and data extraction with Gemini Flash using structured JSON schema",
-      "Deterministic verification for line items, subtotals, VAT/tax, and accounting totals",
-      "Automated exception handling in Google Sheets with real-time Telegram escalation",
+      "Gemini extracts line items into structured data",
+      "Checks totals, VAT and duplicates automatically",
+      "Files to Google Sheets and flags issues on Telegram",
     ],
     tags: ["n8n", "Gemini AI", "Workflow Automation", "JavaScript", "Google Workspace"],
     lead: "n8n",
@@ -67,14 +62,14 @@ export const projects: ProjectItem[] = [
     title: "Customer Support AI Economics & Operations",
     org: "Support Operations",
     intro:
-      "Interactive 3-page Power BI executive intelligence dashboard analyzing 12,000 support tickets across AI containment, human handoffs, unit economics, CSAT, and SLA compliance to isolate failure leaks and optimize routing playbooks.",
+      "Power BI dashboard on 12,000 support tickets: where AI resolves issues, where it hands off to people, and what each costs.",
     metrics: [],
     image: "/projects/powerbi-support.webp",
     domainUrl: "app.powerbi.com/support-economics",
     bullets: [
-      "Executive dashboard modeling AI containment, CSAT scores, and queue response times",
-      "Operational unit economics comparing automated deflection vs human escalation costs",
-      "Strategic routing playbooks designed to minimize SLA breaches and customer churn",
+      "Tracks AI containment, CSAT and SLAs",
+      "Compares the cost of AI and human resolution",
+      "Routing recommendations to cut SLA breaches",
     ],
     tags: ["Power BI", "DAX", "Data Modeling", "AI Economics", "Operations Analytics"],
     lead: "Power BI",
@@ -96,8 +91,7 @@ export const projects: ProjectItem[] = [
     sector: "Public Data & Development",
     title: "Global Development at a Glance",
     org: "Tableau Public",
-    intro:
-      "Interactive Tableau dashboard visualizing global development indicators (GDP, education, health, and social progress) across countries and time periods.",
+    intro: "Tableau dashboard comparing GDP, education and health across countries and years.",
     metrics: [
       { label: "Tool", value: "Tableau" },
       { label: "Scope", value: "Global Dataset" },
@@ -105,9 +99,9 @@ export const projects: ProjectItem[] = [
     image: "/projects/tableau-global.webp?v=2",
     domainUrl: "public.tableau.com",
     bullets: [
-      "Multi-KPI development index explorer with country and year filtering",
-      "Cross-dimensional storytelling linking economic, health, and social outcomes",
-      "Published on Tableau Public for open access and sharing",
+      "Filter by country and year",
+      "Links economic, health and social outcomes",
+      "Published on Tableau Public",
     ],
     tags: ["Tableau", "Data Visualization", "Public Data", "Storytelling"],
     lead: "Tableau",
@@ -129,14 +123,14 @@ export const projects: ProjectItem[] = [
     title: "Product Analytics & User Journey Pathing Engine",
     org: "PostgreSQL Engine",
     intro:
-      "End-to-end SQL analytics engine analyzing 334,000+ telemetry events across 6,000 user journeys in PostgreSQL to pinpoint checkout drop-offs, platform disparities, and validate retention habits against planted ground truth.",
+      "SQL analysis of 334,000 events from 6,000 users to find where checkout breaks and what keeps users coming back.",
     metrics: [],
     image: "/projects/sql-analytics.webp",
     domainUrl: "github.com/paulytics/product-analytics-engine",
     bullets: [
-      "Chained funnel models and sessionization views tracking multi-touch telemetry",
-      "Friction diagnostics isolating checkout exits and cross-platform conversion variance",
-      "Cohort retention analysis measuring habit formation and long-term user activation",
+      "Purchase funnel and drop-off analysis",
+      "Found a large Android checkout gap",
+      "Retention drivers, checked against known truth",
     ],
     tags: ["PostgreSQL", "SQL", "Python", "Product Analytics", "Funnel Analysis"],
     lead: "PostgreSQL",
@@ -158,8 +152,7 @@ export const projects: ProjectItem[] = [
     sector: "Retail / Fashion",
     title: "Sales Intelligence Dashboard",
     org: "Vintage Couture",
-    intro:
-      "Executive overview and analysis dashboard, showcasing revenue trends, regional performance, and product profitability across retail footprints.",
+    intro: "Power BI dashboard on revenue trends, regional performance and product profit.",
     metrics: [
       { label: "Scope", value: "Multi-Region" },
       { label: "Focus", value: "Product Margin" },
@@ -167,9 +160,9 @@ export const projects: ProjectItem[] = [
     image: "/projects/sales-dashboard.webp",
     domainUrl: "vintage-couture.bi/overview",
     bullets: [
-      "Revenue & profitability trend analysis with interactive slicers",
-      "Regional and state-level performance tracking",
-      "Product and customer segment profit distribution",
+      "Revenue and profit trends",
+      "Regional and state performance",
+      "Profit by product and customer segment",
     ],
     tags: ["Power BI", "Excel", "Data Modeling"],
     lead: "Power BI",
@@ -186,17 +179,16 @@ export const projects: ProjectItem[] = [
     sector: "Health & Fitness Telemetry",
     title: "Fitness Workout Analytics: Optimizing Exercise Performance",
     org: "30-Day Cohort Study",
-    intro:
-      "Comprehensive analysis of 150 workout sessions, biometric telemetry, and facility utilization across 5 demographic cohorts, translating raw sensor streams into 6 actionable operational decisions.",
+    intro: "Analysis of 150 workouts across 5 groups, turned into 6 practical recommendations.",
     metrics: [
       { label: "Cohort", value: "150 Workouts" },
       { label: "Expended", value: "70,000+ Cal" },
     ],
     image: "/projects/fitness-analytics.webp?v=2",
     bullets: [
-      "6-stage data science pipeline: multi-channel ingestion (wearables, IoT, logs), ETL deduplication, and physiological bounds checking",
-      "Power BI executive suite with caloric trend curves, heart rate zone intensity profiles, and cross-attribute slicers",
-      "Actionable discoveries: HIIT achieves 162 bpm peak intensity; cardio delivers 12 cal/min; 50-minute blocks optimize burn vs exertion",
+      "Cleaned wearable, IoT and log data",
+      "Power BI views of calories and heart-rate zones",
+      "HIIT peaks at 162 bpm; cardio burns 12 cal/min",
     ],
     tags: ["Power BI", "Excel", "Data Pipeline", "IoT Telemetry", "Health Analytics"],
     lead: "Power BI",
@@ -217,15 +209,15 @@ export const projects: ProjectItem[] = [
     title: "COVID-19 Data Exploration",
     org: "Public Health",
     intro:
-      "Explored global COVID-19 datasets in SQL, calculating infection velocity, mortality ratios, and vaccination coverage across territories.",
+      "SQL exploration of global COVID-19 data: infection rates, death rates and vaccination coverage.",
     metrics: [
       { label: "Technique", value: "CTEs & Windows" },
       { label: "Coverage", value: "Global" },
     ],
     bullets: [
-      "Multi-table CTEs, joins, window functions and rolling aggregations",
-      "Infection-rate analysis across regions and demographics",
-      "Vaccination progression and longitudinal tracking",
+      "CTEs, joins and window functions",
+      "Infection rates by region",
+      "Vaccination progress over time",
     ],
     tags: ["SQL", "Data Exploration", "Window Functions"],
     lead: "SQL",
@@ -238,16 +230,15 @@ export const projects: ProjectItem[] = [
     sector: "Python Analytics",
     title: "Health Metrics Classification System",
     org: "Python Analytics",
-    intro:
-      "Modular Python data pipeline that processes biometric inputs, executes vectorized Pandas transformations, and categorizes health risk scores.",
+    intro: "Python pipeline that processes health measurements and classifies risk.",
     metrics: [
       { label: "Stack", value: "Pandas & Python" },
       { label: "Visuals", value: "Matplotlib" },
     ],
     bullets: [
-      "Modular Python architecture and automated Pandas ETL",
-      "Multi-variable health scoring and classification algorithms",
-      "Distribution analysis, outlier detection and Matplotlib visuals",
+      "Pandas data cleaning",
+      "Health risk scoring",
+      "Outlier checks and Matplotlib charts",
     ],
     tags: ["Python", "Pandas", "Matplotlib"],
     lead: "Python",
@@ -255,13 +246,12 @@ export const projects: ProjectItem[] = [
   },
   {
     no: "09",
-    category: "product",
+    category: "ai",
     badge: "AI Exam Simulation Engine",
     sector: "EdTech · AI Products",
     title: "CertliAI: AI-Powered Certification Exam Platform",
     org: "Dataleum",
-    intro:
-      "Full-length, timed mock exams that mirror real certification testing. Built with auto-save, proctoring, and instant diagnostics, all in one platform.",
+    intro: "Timed mock certification exams with auto-save, proctoring and instant feedback.",
     metrics: [
       { label: "Type", value: "Live Product" },
       { label: "Domain", value: "EdTech / AI" },
@@ -269,9 +259,9 @@ export const projects: ProjectItem[] = [
     image: "/projects/certliai.webp",
     domainUrl: "certliai.dataleum.com",
     bullets: [
-      "Exam simulation engine with full-length timed mock exams and real test mirroring",
-      "Auto-save, proctoring, and instant diagnostic feedback built into the platform",
-      "Built and shipped end-to-end as a live product under Dataleum",
+      "Full-length exams that mirror the real test",
+      "Auto-save, proctoring and diagnostics",
+      "Built and launched with Dataleum",
     ],
     tags: ["Product Development", "AI", "EdTech", "SaaS"],
     lead: "Product Development",
@@ -281,13 +271,13 @@ export const projects: ProjectItem[] = [
   },
   {
     no: "10",
-    category: "product",
+    category: "ai",
     badge: "AI Language Learning App",
     sector: "EdTech · African Languages",
     title: "HeritageVoice.ai: Speak Nigerian Languages with Confidence",
     org: "HeritageVoice.ai",
     intro:
-      "Learn to speak Yorùbá, Igbo, and Hausa from your first minute. Hear a native speaker, say the phrase, and see exactly what the AI speech model understood.",
+      "Learn to speak Yorùbá, Igbo and Hausa: hear a native speaker, say the phrase, and see what the AI heard.",
     metrics: [
       { label: "Languages", value: "Yorùbá, Igbo, Hausa" },
       { label: "Type", value: "Live App" },
@@ -295,9 +285,9 @@ export const projects: ProjectItem[] = [
     image: "/projects/heritagevoice.webp",
     domainUrl: "heritagevoice.vercel.app",
     bullets: [
-      "AI speech recognition engine that processes Nigerian language pronunciation in real time",
-      "Native speaker audio + instant model feedback loop for confident speaking practice",
-      "Built and shipped end-to-end, from concept to live product",
+      "AI speech recognition for Nigerian languages",
+      "Native audio with instant feedback",
+      "Built and launched end to end",
     ],
     tags: ["Product Development", "AI", "Speech Recognition", "African Languages", "EdTech"],
     lead: "Product Development",
@@ -307,22 +297,22 @@ export const projects: ProjectItem[] = [
   },
   {
     no: "11",
-    category: "ai",
+    category: "automation",
     badge: "AI Agent Workflow",
     sector: "AI & Automation · Content",
     title: "AI Content Engine: Research, Write, Approve, Publish",
     org: "n8n Build",
     intro:
-      "An n8n agent that takes the next topic from a content calendar, researches it on the web, drafts the post with Gemini and emails it for approval. Approved posts go out to Telegram or arrive as a ready-to-paste LinkedIn draft, and every outcome is logged.",
+      "n8n agent that researches a topic, drafts the post with Gemini, gets your approval, then publishes it.",
     metrics: [
       { label: "Workflow nodes", value: "19" },
       { label: "Approval", value: "Human-in-the-loop" },
       { label: "Channels", value: "Telegram, LinkedIn" },
     ],
     bullets: [
-      "Reads the next To Do topic from a Google Sheets content calendar",
-      "Web research with Tavily, summarised and passed to a Gemini-powered AI agent",
-      "Gmail approval step, then routing to Telegram or a LinkedIn draft, with a publishing log",
+      "Topics from a Google Sheets calendar",
+      "Tavily research and a Gemini AI agent",
+      "Email approval, then Telegram or LinkedIn",
     ],
     tags: ["n8n", "AI Agents", "Gemini", "Tavily", "Google Sheets"],
     lead: "n8n",
@@ -336,16 +326,16 @@ export const projects: ProjectItem[] = [
     title: "Ghost Data: Deletion-Audit Agent",
     org: "HackerRank Orchestrate · Oct 2026",
     intro:
-      "An agent that proves whether a user's personal data is really gone. It resolves current and past identifiers, rebuilds every record across SQL snapshots, logs, screenshots and PDFs, applies the retention rules, and returns COMPLETE, INCOMPLETE or NOT_APPLICABLE with ordered remediation and verification steps.",
+      "AI agent that checks whether a user's data was really deleted and lists the steps to finish the job. 100% status accuracy on the sample cases.",
     metrics: [
       { label: "Status accuracy", value: "100%", desc: "32/32 public sample cases" },
       { label: "Step F1", value: "0.974", desc: "Against expected steps" },
       { label: "Cases audited", value: "518" },
     ],
     bullets: [
-      "Identity resolution across current and historical emails, user IDs and SHA-256 hashes",
-      "Claude vision reads screenshots and PDFs; multilingual intent checks catch non-requests",
-      "Flags sync, import and restore jobs that could bring deleted data back",
+      "Tracks a user across emails, IDs and hashes",
+      "Reads databases, logs, screenshots and PDFs",
+      "Flags jobs that could restore deleted data",
     ],
     tags: ["AI Agents", "Python", "Claude", "Data Privacy", "SQLite"],
     lead: "AI Agents",
@@ -353,21 +343,21 @@ export const projects: ProjectItem[] = [
   },
   {
     no: "13",
-    category: "ai",
+    category: "automation",
     badge: "AI Automation",
     sector: "AI & Automation · Customer Service",
     title: "Customer Enquiry Automation with Zapier AI",
     org: "Zapier Build",
     intro:
-      "Every new customer email is read by AI, which extracts the customer, intent, urgency and a draft reply. Genuine enquiries are routed down three paths: complaints alert the support manager, bulk orders alert sales, and product questions are queued. Everything is logged to Google Sheets.",
+      "Zapier flow where AI reads each customer email, sorts it into a complaint, product question or bulk order, alerts the right team and logs it.",
     metrics: [
       { label: "Fields extracted", value: "7" },
       { label: "Routing paths", value: "3" },
     ],
     bullets: [
-      "Gmail trigger with AI extraction of name, email, category, intent, urgency, action and reply",
-      "Filter drops non-enquiries; Paths route complaints, product enquiries and bulk orders",
-      "Team notifications, a timed delay step and structured logging to Google Sheets",
+      "AI extracts intent, urgency and a draft reply",
+      "Three routing paths with team alerts",
+      "Every enquiry logged to Google Sheets",
     ],
     tags: ["Zapier", "AI", "Gmail", "Google Sheets"],
     lead: "Zapier",

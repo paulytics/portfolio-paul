@@ -26,10 +26,10 @@ function useMedia(query: string) {
 
 const filters = [
   { id: "all", label: "All" },
-  { id: "ai", label: "AI & Automation" },
-  { id: "bi", label: "BI & Analytics" },
-  { id: "sql", label: "SQL & Telemetry" },
-  { id: "product", label: "Products" },
+  { id: "automation", label: "AI Automation" },
+  { id: "ai", label: "AI Agents & Products" },
+  { id: "bi", label: "BI & Dashboards" },
+  { id: "sql", label: "SQL & Python" },
 ] as const;
 
 /* ── Flagship: sticky stacking card ──────────────────────────────────── */
@@ -611,8 +611,8 @@ export function Work() {
           <div className="max-w-sm">
             <LineReveal>
               <p className="text-pretty leading-relaxed text-paper/60">
-                Production-grade AI workflows, executive BI economics, and user-journey telemetry
-                engines, built for measurable business impact.
+                AI automations, agents, dashboards and analytics, built to answer real business
+                questions.
               </p>
             </LineReveal>
             <LayoutGroup id="filters">
