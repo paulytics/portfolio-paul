@@ -126,7 +126,7 @@ export function Contact() {
         </div>
 
         <div className="flex items-center justify-between border-t border-paper/15 py-6 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/40">
-          <span>© 2026 Paul Femi-Adejobi</span>
+          <span>© {new Date().getFullYear()} Paul Femi-Adejobi</span>
           <span className="hidden sm:block">Lagos, NG · Working worldwide</span>
           <button onClick={() => scrollToTarget(0)} className="hover:text-signal">
             <RollText>Back to top ↑</RollText>

@@ -4,7 +4,7 @@ import { LineReveal, Magnetic, RotatingWord, SplitReveal } from "./kinetic";
 import { scrollToTarget } from "./SmoothScroll";
 import { easeExpo, useIntroDone } from "./intro";
 
-// three.js is heavy: load it after hydration so it never delays first paint
+// three.js is heavy: it is code-split and only requested once the intro has finished
 const HeroScene = lazy(() => import("../HeroScene"));
 
 export function Hero() {
@@ -24,16 +24,20 @@ export function Hero() {
       ref={ref}
       className="theme-invert relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper"
     >
-      <Suspense fallback={null}>
-        <motion.div
-          className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={intro ? { opacity: 1 } : {}}
-          transition={{ duration: 1.2 }}
-        >
-          <HeroScene active={inView} />
-        </motion.div>
-      </Suspense>
+      {/* Mount the 3D scene only after the intro, so its download and parse never compete
+          with first paint or the intro animation. */}
+      {intro && (
+        <Suspense fallback={null}>
+          <motion.div
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={intro ? { opacity: 1 } : {}}
+            transition={{ duration: 1.2 }}
+          >
+            <HeroScene active={inView} />
+          </motion.div>
+        </Suspense>
+      )}
       {/* vignette so text stays legible over the terrain */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,transparent_0%,var(--ink)_75%)] opacity-70" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
@@ -106,8 +110,12 @@ export function Hero() {
             className="group relative mt-6 w-full max-w-[250px] overflow-hidden rounded-[1.5rem] sm:max-w-[300px] lg:mt-0 lg:max-w-[340px]"
           >
             <motion.img
-              src="/paul-portrait.jpg?v=5"
+              src="/paul-portrait.webp"
               alt="Paul Femi-Adejobi portrait"
+              width={680}
+              height={850}
+              fetchPriority="high"
+              decoding="async"
               style={{ scale: photoScale }}
               className="aspect-[4/5] w-full object-cover object-top grayscale transition-[filter] duration-500 group-hover:grayscale-0"
             />

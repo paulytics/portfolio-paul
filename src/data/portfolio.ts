@@ -368,7 +368,7 @@ export const projects: ProjectItem[] = [
     category: "web",
     badge: "Wedding Website",
     sector: "Web Development · Events",
-    title: "Nkechi & Emmanuel: Wedding Website",
+    title: "Wedding Website",
     org: "Client Project",
     intro:
       "A black-and-gold wedding site with a wax-seal envelope invite, RSVP, gifts, a shared photo book and a private dashboard the couple uses to send invites and track guests.",

@@ -22,7 +22,7 @@ const caps = [
     short: "Product",
     desc: "Connecting business objectives with user needs and technical execution.",
     tools: [
-      "AI-native Software Engineer",
+      "AI-native Developer",
       "Product Development",
       "Requirements",
       "PRDs",

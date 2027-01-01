@@ -96,7 +96,7 @@ export function Nav() {
             <span className="font-display text-base font-bold normal-case tracking-[-0.03em]">
               PFA
             </span>
-            <span className="text-paper/60">©26</span>
+            <span className="text-paper/60">©{String(new Date().getFullYear()).slice(2)}</span>
           </button>
 
           <div className="hidden items-center gap-3 text-paper/70 md:flex">
