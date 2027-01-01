@@ -310,6 +310,22 @@ export const projects: ProjectItem[] = [
 export const reports = [
   {
     no: "01",
+    sector: "Music & Streaming",
+    title: "Spotify Wrapped Report 2026",
+    org: "Dataleum",
+    intro:
+      "Co-led the research and Power BI analysis, then designed and edited Dataleum's read of 2026 Wrapped, globally and in Nigeria.",
+    bullets: [
+      "Stream-data research and methodology",
+      "Global and Nigeria Power BI dashboards",
+      "Report design, branding and editing",
+    ],
+    tags: ["Research", "Power BI", "Report Design"],
+    lead: "Research & Design",
+    link: "/reports/Dataleum-Spotify-Wrapped-Report-2026.pdf",
+  },
+  {
+    no: "02",
     sector: "Media & Entertainment",
     title: "Skit Makers Report Q1 & Q2 '26",
     org: "Dataleum",
@@ -325,7 +341,7 @@ export const reports = [
     link: "https://dataleum.com/wp-content/uploads/2026/07/Dataleum-Q2-2026-Skit-Makers-Report.pdf",
   },
   {
-    no: "02",
+    no: "03",
     sector: "Human Resources",
     title: "Tech Attrition Report",
     org: "Dataleum",
@@ -341,7 +357,7 @@ export const reports = [
     link: "https://dataleum.com/wp-content/uploads/2026/05/HR-Intelligence-Report-May-2026.pdf",
   },
   {
-    no: "03",
+    no: "04",
     sector: "Technology Policy",
     title: "AI Governance in Africa",
     org: "Dataleum",
@@ -357,7 +373,7 @@ export const reports = [
     link: "https://dataleum.com/ai-governance-in-africa-responsible-innovation-and-trillion-dollar-growth/",
   },
   {
-    no: "04",
+    no: "05",
     sector: "Data Privacy",
     title: "Data Protection in Africa",
     org: "Dataleum",
@@ -373,7 +389,7 @@ export const reports = [
     link: "https://dataleum.com/how-africa-is-redefining-data-protection-in-2026/",
   },
   {
-    no: "05",
+    no: "06",
     sector: "Business Strategy",
     title: "AI Value Abyss",
     org: "Dataleum",

@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import type React from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { reports } from "../../data/portfolio";
@@ -176,7 +177,85 @@ function AbyssArt({ ink }: { ink: string }) {
   );
 }
 
-const covers = [
+/** Streaming: a radial equaliser spinning like a record, over contour lines. */
+function WrappedArt({ ink }: { ink: string }) {
+  const n = 44;
+  const bars = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    const len = Math.round(8 + Math.abs(Math.sin(i * 1.7) * 14 + Math.cos(i * 0.6) * 8));
+    const r0 = 34;
+    const r = (v: number) => Math.round(v * 10) / 10;
+    return {
+      x1: r(100 + Math.cos(a) * r0),
+      y1: r(80 + Math.sin(a) * r0),
+      x2: r(100 + Math.cos(a) * (r0 + len)),
+      y2: r(80 + Math.sin(a) * (r0 + len)),
+      hot: i % 7 === 0,
+    };
+  });
+  return (
+    <svg viewBox="0 0 200 160" className="h-full w-full">
+      {[0, 1, 2, 3, 4].map((k) => (
+        <path
+          key={k}
+          d={`M-10 ${118 + k * 12} C 40 ${92 + k * 10}, 90 ${150 + k * 6}, 210 ${96 + k * 12}`}
+          fill="none"
+          stroke={ink}
+          strokeOpacity="0.14"
+          strokeWidth="0.6"
+        />
+      ))}
+      <g
+        className="transition-transform duration-1000 ease-out group-hover:rotate-90"
+        style={{ transformOrigin: "100px 80px" }}
+      >
+        {bars.map((b, i) => (
+          <line
+            key={i}
+            x1={b.x1}
+            y1={b.y1}
+            x2={b.x2}
+            y2={b.y2}
+            stroke={b.hot ? "#ef7a63" : ink}
+            strokeOpacity={b.hot ? 1 : 0.85}
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        ))}
+      </g>
+      {[28, 22, 16].map((r) => (
+        <circle
+          key={r}
+          cx="100"
+          cy="80"
+          r={r}
+          fill="none"
+          stroke={ink}
+          strokeOpacity="0.25"
+          strokeWidth="0.6"
+        />
+      ))}
+      <circle cx="100" cy="80" r="11" fill="#1fd16a" />
+      <circle cx="100" cy="80" r="2" fill="#0d0d10" />
+    </svg>
+  );
+}
+
+const covers: {
+  bg: string;
+  text: string;
+  ink: string;
+  Art: (p: { ink: string }) => React.JSX.Element;
+  image?: string;
+}[] = [
+  {
+    bg: "bg-[#0d0d10]",
+    text: "text-paper",
+    ink: "#f6f2ea",
+    Art: WrappedArt,
+    image:
+      "radial-gradient(60% 45% at 0% 70%, rgba(31,209,106,0.45), transparent 70%), radial-gradient(70% 50% at 100% 85%, rgba(239,122,99,0.55), transparent 70%), radial-gradient(50% 30% at 45% 105%, rgba(190,230,240,0.35), transparent 70%)",
+  },
   { bg: "bg-signal", text: "text-ink", ink: "#14120f", Art: WaveArt },
   { bg: "bg-paper", text: "text-ink", ink: "#14120f", Art: PeopleArt },
   { bg: "bg-[#24221e]", text: "text-paper", ink: "#f6f2ea", Art: NetworkArt },
@@ -225,7 +304,12 @@ function Cover({ r, i }: { r: (typeof reports)[number]; i: number }) {
           rx.set(0);
           ry.set(0);
         }}
-        style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+        style={{
+          ...(c.image ? { backgroundImage: c.image } : {}),
+          rotateX: rx,
+          rotateY: ry,
+          transformStyle: "preserve-3d",
+        }}
         className={`theme-lock group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[1.25rem] p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] ${c.bg} ${c.text}`}
       >
         {/* spine shading + glare */}
@@ -259,12 +343,12 @@ function Cover({ r, i }: { r: (typeof reports)[number]; i: number }) {
 
         {/* title */}
         <div className="relative" style={{ transform: "translateZ(40px)" }}>
-          <h3 className="text-balance font-display text-[clamp(1.35rem,1.9vw,1.85rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+          <h3 className="text-balance font-display text-[clamp(1.35rem,1.9vw,1.85rem)] font-semibold xl:text-[clamp(1.2rem,1.55vw,1.75rem)] leading-[0.95] tracking-[-0.045em]">
             {r.title}
           </h3>
-          <div className="mt-3 flex items-center justify-between border-t border-current/20 pt-3 font-mono text-[9px] uppercase tracking-[0.2em]">
-            <span className="opacity-60">{r.lead}</span>
-            <span className="flex items-center gap-1">
+          <div className="mt-3 flex items-center justify-between border-t border-current/20 pt-3 font-mono text-[9px] uppercase tracking-[0.2em] xl:tracking-[0.14em]">
+            <span className="min-w-0 truncate opacity-60">{r.lead}</span>
+            <span className="flex shrink-0 items-center gap-1 pl-2">
               Read
               <ArrowUpRight className="size-3 transition-transform duration-300 group-hover:rotate-45" />
             </span>
@@ -308,7 +392,7 @@ export function Reports() {
 
         <ul
           data-lenis-prevent-horizontal
-          className="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 sm:scroll-pl-8 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0"
+          className="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 sm:scroll-pl-8 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 xl:grid-cols-6 lg:overflow-visible lg:px-0"
         >
           {reports.map((r, i) => (
             <Cover key={r.no} r={r} i={i} />
